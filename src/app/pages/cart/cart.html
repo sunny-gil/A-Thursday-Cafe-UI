@@ -1,0 +1,31 @@
+<section class="cart-container">
+  <h2 class="cart-title">Your Cart</h2>
+
+  <div *ngIf="cartItems.length === 0" class="empty-cart">
+    Your cart is empty 🛒
+  </div>
+
+  <div class="cart-list">
+    <div class="cart-card" *ngFor="let item of cartItems">
+      <img
+        [src]="baseUrl + '/' + item.image"
+        alt="{{ item.name }}"
+        class="cart-image"
+      />
+
+      <div class="cart-details">
+        <h3 class="item-name">{{ item.name }}</h3>
+        <p class="item-price">Price: ₹{{ item.price }}</p>
+        <p class="item-qty">Quantity: {{ item.quantity }}</p>
+        <p class="item-subtotal">
+          Subtotal: ₹{{ item.price * item.quantity }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-summary" *ngIf="cartItems.length > 0">
+    <span>Total</span>
+    <span>₹{{ getTotal() }}</span>
+  </div>
+</section>

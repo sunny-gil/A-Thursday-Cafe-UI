@@ -1,0 +1,27 @@
+<section class="products section">
+  <h2 class="section__title">
+    Our <br />
+    Products
+  </h2>
+
+  <div class="products__container container">
+    <article class="products__card" *ngFor="let product of products">
+      <div class="products__images">
+        <div class="products__shape"></div>
+
+        <!-- STATIC ICE IMAGES -->
+
+        <img [src]="baseUrl + product.image" class="products__coffee" alt="{{ product.name }}" />
+      </div>
+
+      <div class="products__data">
+        <h3 class="products__name">{{ product.name }}</h3>
+        <span class="products__price">₹ {{ product.price }}</span>
+
+        <button class="products__button">
+          <i class="ri-shopping-bag-3-fill"></i>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>

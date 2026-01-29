@@ -1,0 +1,30 @@
+<div class="page">
+  <div class="card animate">
+
+    <div class="icon">📝</div>
+    <h2>Create Account</h2>
+
+    <form [formGroup]="registerForm">
+      <label>Name</label>
+      <input type="text" formControlName="username" placeholder="Full name">
+      
+
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="Email">
+
+      <label>Mobile</label>
+      <input type="text" formControlName="mobile" placeholder="Mobile number">
+
+      <label>Password</label>
+      <input type="password" formControlName="password" placeholder="Password">
+
+      <button (click)="register()">Register</button>
+    </form>
+
+    <p class="bottom-text">
+      Already have an account?
+      <span (click)="goLogin()">Login</span>
+    </p>
+
+  </div>
+</div>

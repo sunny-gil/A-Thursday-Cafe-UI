@@ -1,0 +1,74 @@
+<div class="page">
+
+  <!-- LEVEL CARD -->
+  <div class="level-card">
+
+    <div class="level" [class.active]="currentLevel === 'silver'">
+      <img src="assets/img/red-been.png">
+      <span>Silver</span>
+    </div>
+
+    <div class="line"
+      [class.active-line]="currentLevel !== 'silver'"></div>
+
+    <div class="level" [class.active]="currentLevel === 'gold'">
+      <img src="assets/img/golden-been.png">
+      <span>Gold</span>
+    </div>
+
+    <div class="line"
+      [class.active-line]="currentLevel === 'platinum'"></div>
+
+    <div class="level" [class.active]="currentLevel === 'platinum'">
+      <img src="assets/img/platinum-been.png">
+      <span>Platinum</span>
+    </div>
+
+  </div>
+
+  <!-- BEANS SUMMARY -->
+  <div class="summary">
+    <div class="box">
+      <h4>Collected Beans</h4>
+      <h2>{{ beans.collected }}</h2>
+    </div>
+
+    <div class="box">
+      <h4>Redeemed Beans</h4>
+      <h2>{{ beans.redeemed }}</h2>
+    </div>
+
+    <div class="box dark">
+      <h4>Available Beans</h4>
+      <h2>{{ beans.available }}</h2>
+    </div>
+  </div>
+
+  <!-- ORDER HISTORY -->
+  <div class="orders">
+    <div class="orders-header">
+      <h3>Order History</h3>
+
+      <div class="filters">
+        <button (click)="setFilter('day')" [class.active]="filter==='day'">Day</button>
+        <button (click)="setFilter('week')" [class.active]="filter==='week'">Week</button>
+        <button (click)="setFilter('month')" [class.active]="filter==='month'">Month</button>
+      </div>
+    </div>
+
+    <div class="order" *ngFor="let o of orders">
+      <img [src]="o.image">
+
+      <div class="info">
+        <h4>{{ o.name }}</h4>
+        <p>{{ o.date }}</p>
+
+        <div class="beans">
+          <span class="plus">+{{ o.plus }} Beans</span>
+          <span class="minus" *ngIf="o.minus">-{{ o.minus }} Beans</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

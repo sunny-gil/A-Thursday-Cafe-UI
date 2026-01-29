@@ -1,0 +1,104 @@
+<div class="feedback-container cafe-theme">
+
+  <!-- TOP BAR -->
+  <div class="feedback-header">
+    <h2 class="title">What Our Clients Say</h2>
+
+    <button class="feedback-btn" (click)="openModal()">
+      Apna Experience Express Karo
+    </button>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+
+      <div class="feedback-card" *ngFor="let fb of feedbacks">
+        <div class="stars">
+          <span *ngFor="let star of stars" [class.filled]="star <= fb.rating">★</span>
+        </div>
+
+        <p class="message">“{{ fb.message }}”</p>
+
+        <div class="author">
+          <h4 class="name">{{ fb.name }}</h4>
+          <span class="role">{{ fb.role }}</span>
+        </div>
+      </div>
+
+      <!-- duplicate -->
+      <div class="feedback-card" *ngFor="let fb of feedbacks">
+        <div class="stars">
+          <span *ngFor="let star of stars" [class.filled]="star <= fb.rating">★</span>
+        </div>
+
+        <p class="message">“{{ fb.message }}”</p>
+
+        <div class="author">
+          <h4 class="name">{{ fb.name }}</h4>
+          <span class="role">{{ fb.role }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal-overlay" *ngIf="showModal">
+  <div class="modal">
+
+    <h3>Share Your Experience</h3>
+
+    <!-- Rating -->
+    <div class="modal-stars">
+      <span
+        *ngFor="let star of stars"
+        (click)="rating = star"
+        [class.active]="star <= rating">
+        ★
+      </span>
+    </div>
+
+    <!-- Message -->
+    <textarea
+      placeholder="Write your experience (max 100 words)"
+      [(ngModel)]="message"
+      (input)="countWords()">
+    </textarea>
+
+    <div class="word-count">
+      {{ wordCount }}/100 words
+    </div>
+
+    <!-- Actions -->
+    <div class="modal-actions">
+      <button class="cancel" (click)="closeModal()">Cancel</button>
+      <button
+        class="submit"
+        [disabled]="!rating || wordCount > 100"
+        (click)="submitFeedback()">
+        Submit
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- LOGIN REQUIRED MODAL -->
+<div class="modal-overlay" *ngIf="showLoginModal">
+  <div class="login-modal">
+
+    <h3>Login Required ☕</h3>
+    <p>
+      Please login first to share your experience with us.
+    </p>
+
+    <div class="login-actions">
+      <button class="cancel" (click)="closeLoginModal()">Cancel</button>
+      <button class="login-btn" (click)="goToLogin()">Login</button>
+    </div>
+
+  </div>
+</div>
+

@@ -1,0 +1,66 @@
+<div class="page">
+  <div class="card">
+    <div class="icon">👤</div>
+    <h2>Login Into Your Account</h2>
+
+    <!-- TOGGLE BUTTONS -->
+    <div class="toggle">
+      <button class="toggle-btn" [class.active]="mode === 'email'" (click)="switchMode('email')">
+        Login with Email
+      </button>
+
+      <button class="toggle-btn" [class.active]="mode === 'mobile'" (click)="switchMode('mobile')">
+        Login with Mobile
+      </button>
+    </div>
+    <br />
+
+    <!-- EMAIL LOGIN -->
+    <form *ngIf="mode === 'email'" [formGroup]="emailForm">
+      <label>Email</label>
+      <input type="email" placeholder="Enter email" formControlName="email" />
+
+      <label>Password</label>
+      <input type="password" placeholder="Enter password" formControlName="password" />
+
+      <button (click)="emailLogin()">Login</button>
+    </form>
+
+    <!-- MOBILE LOGIN -->
+    <form *ngIf="mode === 'mobile' && !otpStep" [formGroup]="mobileForm">
+      <label>Mobile Number</label>
+      <input
+        type="text"
+        placeholder="Enter mobile number"
+        formControlName="mobile"
+        maxlength="10"
+        (keypress)="onlyNumber($event)"
+      />
+
+      <button (click)="sendOtp()">Send OTP</button>
+      <br>
+      <br>
+      <!-- optional error message -->
+      <div
+        class="error"
+        *ngIf="mobileForm.controls.mobile.invalid && mobileForm.controls.mobile.touched"
+      >
+        Enter a valid 10-digit mobile number
+      </div>
+    </form>
+
+    <!-- OTP -->
+    <form *ngIf="mode === 'mobile' && otpStep" [formGroup]="otpForm">
+      <label>OTP</label>
+      <input type="text" placeholder="Enter OTP" formControlName="otp" />
+
+      <button (click)="verifyOtp()">Login</button>
+    </form>
+
+    <br />
+    <p class="bottom-text">
+      You don’t have an account?
+      <span (click)="goRegister()">Register</span>
+    </p>
+  </div>
+</div>

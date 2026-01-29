@@ -1,0 +1,15 @@
+.app-footer {
+  background-color: #9c3f0a;   /* same brown */
+  color: #f6e6b8;              /* light text */
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .app-footer {
+    font-size: 0.8rem;
+    padding: 0.8rem;
+  }
+}

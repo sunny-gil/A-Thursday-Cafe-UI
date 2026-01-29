@@ -1,0 +1,155 @@
+.source {
+  padding: 2rem 1rem;
+  background-color: #9D3F0C;
+  margin-top: 9rem;
+}
+/* Image center fix */
+.source-image {
+  display: block;
+  margin: 0 auto 16px auto; /* center + spacing */
+  max-width: 120px;        /* adjust size if needed */
+  height: auto;
+  object-fit: contain;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #fff5db;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.card img {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  color: #8b3a0a;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.price {
+  display: block;
+  margin: 0.5rem 0;
+  font-weight: bold;
+}
+
+.buy-btn {
+  width: 100%;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #8b3a0a;
+  color: #fff;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.source-image {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+
+.price {
+  display: block;
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+.buy-btn {
+  margin-top: 10px;
+  background: #8b4513;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* Quantity box */
+.qty-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.qty-box button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #8b4513;
+  color: #fff;
+  font-size: 18px;
+}
+
+.qty-box span {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.confirm-btn {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .card {
+    padding: 12px;
+  }
+}
+
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .card img {
+    max-width: 120px;
+  }
+}

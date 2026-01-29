@@ -1,0 +1,64 @@
+<div class="blog-container cafe-theme">
+  <!-- HEADER -->
+  <div class="blog-header">
+    <h2 class="title">From Our Blog</h2>
+    <p class="subtitle">
+      Coffee stories, brewing tips, and everything we love about café culture ☕
+    </p>
+
+    <button class="blog-btn" (click)="openBlogModal()">Upload Our Blog</button>
+  </div>
+
+  <!-- BLOG GRID -->
+  <div class="blog-grid">
+    <div class="blog-card" *ngFor="let blog of blogs">
+      <div class="blog-image">
+        <img [src]="'http://localhost:5000/assets/blogs/' + blog.image" />
+      </div>
+
+      <div class="blog-content">
+        <span class="date">{{ blog.created_at | date: 'mediumDate' }}</span>
+        <h3>{{ blog.title }}</h3>
+        <p>{{ blog.content }}</p>
+
+        <div class="author">
+          By <strong>{{ blog.author }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG MODAL -->
+  <!-- BLOG MODAL -->
+  <div class="modal-overlay" *ngIf="showBlogModal">
+    <div class="blog-modal">
+      <h3>Upload Your Blog ☕</h3>
+
+      <input type="text" placeholder="Blog title" [(ngModel)]="title" />
+
+      <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onImage($event)" />
+
+      <p class="error" *ngIf="imageError">{{ imageError }}</p>
+
+      <textarea
+        placeholder="Write your blog (max 300 words)"
+        [(ngModel)]="content"
+        (input)="countWords()"
+      >
+      </textarea>
+
+      <div class="word-count">{{ wordCount }}/300 words</div>
+
+      <div class="modal-actions">
+        <button class="cancel" (click)="closeBlogModal()">Cancel</button>
+        <button
+          class="submit"
+          [disabled]="!title || !content || !image || wordCount > 300"
+          (click)="submitBlog()"
+        >
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

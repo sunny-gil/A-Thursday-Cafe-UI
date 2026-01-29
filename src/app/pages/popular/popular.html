@@ -1,0 +1,34 @@
+<section class="popular section" id="popular">
+  <div class="popular__container container">
+    <h2 class="section__title">
+      POPULAR <br />
+      CREATIONS
+    </h2>
+
+    <div class="popular__swiper swiper">
+      <div class="swiper-wrapper">
+        <article class="popular__card swiper-slide" *ngFor="let item of popularList">
+          <div class="popular__images">
+            <div class="popular__shape"></div>
+
+            <!-- <img src="assets/img/bean-img.png" class="popular__bean-1" alt="bean" />
+
+            <img src="assets/img/bean-img.png" class="popular__bean-2" alt="bean" /> -->
+
+            <img [src]="item.image" class="popular__coffee" alt="coffee" />
+          </div>
+
+          <div class="popular__data">
+            <h2 class="popular__name">{{ item.name }}</h2>
+
+            <p class="popular__description">
+              {{ item.description }}
+            </p>
+
+            <!-- <a routerLink="/contact" class="button button-dark"> Order now: {{ item.price }} </a> -->
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

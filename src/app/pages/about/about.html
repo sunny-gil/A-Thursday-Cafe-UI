@@ -1,0 +1,29 @@
+<section class="about section" *ngIf="aboutData">
+  <div class="about__container container grid">
+
+    <div class="about__data">
+      <h2 class="section__title">
+        LEARN MORE <br /> ABOUT US
+      </h2>
+
+      <p class="about__description">
+        {{ aboutData.description }}
+      </p>
+
+      <a routerLink="/products" class="button">
+        The Best Coffees
+      </a>
+    </div>
+
+    <div class="about__images">
+      <div class="about__shape"></div>
+
+      <img
+        [src]="apiBaseUrl + '/' + aboutData.image"
+        class="about__coffee"
+        alt="About Coffee"
+      />
+    </div>
+
+  </div>
+</section>

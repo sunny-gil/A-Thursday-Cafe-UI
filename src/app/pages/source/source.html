@@ -1,0 +1,49 @@
+<section class="source">
+  <h2 class="title">Our Special Items</h2>
+
+  <div class="card-grid">
+    <div
+      class="card"
+      *ngFor="let item of products; let i = index"
+      (click)="selectItem(i)"
+    >
+      <img
+        [src]="baseUrl + '/' + item.image"
+        class="source-image"
+        alt="{{ item.name }}"
+      />
+
+      <h3>{{ item.name }}</h3>
+      <p class="desc">{{ item.description }}</p>
+      <span class="price">₹{{ item.price }}</span>
+
+      <!-- ADD TO CART -->
+      <button
+        class="buy-btn"
+        *ngIf="selectedIndex === i"
+      >
+        Add to Cart
+      </button>
+
+      <!-- QUANTITY CONTROLS -->
+      <div
+        class="qty-box"
+        *ngIf="selectedIndex === i"
+        (click)="$event.stopPropagation()"
+      >
+        <button (click)="decreaseQty(i)">−</button>
+        <span>{{ quantities[i] }}</span>
+        <button (click)="increaseQty(i)">+</button>
+      </div>
+
+      <!-- CONFIRM -->
+      <button
+        class="confirm-btn"
+        *ngIf="selectedIndex === i"
+        (click)="addToCart(item, i, $event)"
+      >
+        Confirm
+      </button>
+    </div>
+  </div>
+</section>
