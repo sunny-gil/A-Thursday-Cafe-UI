@@ -16,7 +16,7 @@ export interface CartItem {
 @Injectable({ providedIn: 'root' })
 export class CartService {
 
-  private API_URL = `${environment.API_BASE_URL}/api/cart`;
+  private API_URL = `${environment.API_BASE_URL}/cart`;
 
   constructor(private http: HttpClient) {}
 

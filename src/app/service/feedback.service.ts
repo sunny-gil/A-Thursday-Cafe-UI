@@ -8,7 +8,7 @@ import { environment } from '../../environments/environment';
 })
 export class FeedbackService {
 
-  private apiUrl = `${environment.API_BASE_URL}/api/feedback`
+  private apiUrl = `${environment.API_BASE_URL}/feedback`
 
   constructor(private http: HttpClient) {}
 

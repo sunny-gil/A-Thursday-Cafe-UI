@@ -8,7 +8,7 @@ import { environment } from '../../environments/environment';
 })
 export class productService {
 
-  private apiUrl = `${environment.API_BASE_URL}/api/product`;
+  private apiUrl = `${environment.API_BASE_URL}/product`;
 
   constructor(private http: HttpClient) {}
 

@@ -8,7 +8,7 @@ import { environment } from '../../environments/environment';
 })
 export class ContactService {
 
-  private apiUrl = `${environment.API_BASE_URL}/api/contact`;
+  private apiUrl = `${environment.API_BASE_URL}/contact`;
 
   constructor(private http: HttpClient) {}
 

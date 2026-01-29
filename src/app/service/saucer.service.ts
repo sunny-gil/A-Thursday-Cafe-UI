@@ -6,7 +6,7 @@ import { environment } from '../../environments/environment';
 export class SaucerService {
 
   
-    private apiUrl = `${environment.API_BASE_URL}/api/saucers`;
+    private apiUrl = `${environment.API_BASE_URL}/saucers`;
 
   constructor(private http: HttpClient) {}
 

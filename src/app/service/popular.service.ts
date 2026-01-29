@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 export class PopularService {
 
 
-private apiUrl = `${environment.API_BASE_URL}/api/product/popular`;
+private apiUrl = `${environment.API_BASE_URL}/product/popular`;
 
   constructor(private http: HttpClient) {}
 

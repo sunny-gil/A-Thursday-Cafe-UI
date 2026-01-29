@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
   providedIn: 'root'
 })
 export class AboutService {
-    private apiUrl = `${environment.API_BASE_URL}/api/about`;
+    private apiUrl = `${environment.API_BASE_URL}/about`;
 
   constructor(private http: HttpClient) {}
 

@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 export class AuthService {
 
   
-   private API_URL = `${environment.API_BASE_URL}/api/auth`;
+   private API_URL = `${environment.API_BASE_URL}/auth`;
 
   constructor(private http: HttpClient) {}
 

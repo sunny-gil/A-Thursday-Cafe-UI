@@ -5,7 +5,7 @@ import { environment } from '../../environments/environment';
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
 
-   private API = `${environment.API_BASE_URL}/api/home`;
+   private API = `${environment.API_BASE_URL}/home`;
 
   constructor(private http: HttpClient) {}
 
