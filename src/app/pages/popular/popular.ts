@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
 export class popularComponent implements OnInit {
 
   popularList: any[] = [];
-  baseUrl = environment.API_BASE_URL;
+  baseUrl = environment.Image_URL;
 
   isLoading = true;
   errorMessage = '';

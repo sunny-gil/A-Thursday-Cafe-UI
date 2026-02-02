@@ -15,7 +15,7 @@ import { environment } from '../../../environments/environment';
 export class ProductsComponent implements OnInit {
 
   products: any[] = [];
-  baseUrl = environment.API_BASE_URL;
+  baseUrl = environment.Image_URL;
 
   constructor(private productService: productService) {}
 

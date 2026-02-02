@@ -5,9 +5,10 @@ import { popularComponent } from '../popular/popular';
 import { aboutComponent } from '../about/about';
 import { ProductsComponent } from '../products/products';
 import { SourceComponent } from '../source/source';
-import { contactComponent } from '../contact/contact';
 import { FeedbackComponent } from '../feedback-slider/feedback-slider';
 import { BlogComponent } from '../blog/blog';
+import { BannerComponent } from "../banner/banner";
+import { VideoSlideComponent } from "../video-slide/video-slide";
 
 @Component({
   selector: 'app-home',
@@ -18,11 +19,12 @@ import { BlogComponent } from '../blog/blog';
     aboutComponent,
     ProductsComponent,
     SourceComponent,
-    contactComponent,
     FeedbackComponent,
     FeedbackComponent,
     BlogComponent,
-  ],
+    BannerComponent,
+    VideoSlideComponent
+],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
 })

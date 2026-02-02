@@ -21,7 +21,7 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
 
   // ✅ DASHBOARD & PUBLIC PAGES
-  { path: 'dashboard', component: DashboardComponent },
+  { path: 'home', component: DashboardComponent },
   { path: 'popular', component: popularComponent },
   { path: 'about', component: aboutComponent },
   { path: 'products', component: ProductsComponent },

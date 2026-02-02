@@ -1,14 +1,14 @@
 <header class="header" id="header">
   <nav class="nav container">
-    <a routerLink="/dashboard" class="nav__logo">
-      <img src="assets/img/AThursday3.png" alt="Logo" />
+    <a routerLink="/home" class="nav__logo">
+      <img class="logo" src="assets/img/thursday logo png.png" alt="Logo" />
       <!-- <img src="assets/img/Dark_Primary_A_Thursday_logo_with_Tagline_4x-100-removebg-preview.png" alt="Logo" /> -->
     </a>
 
     <div class="nav__menu" id="nav-menu" [class.show-menu]="menuOpen">
       <ul class="nav__list">
         <li>
-          <a routerLink="/dashboard" class="nav__link" (click)="onNavClick()"> DASHBOARD </a>
+          <a routerLink="/home" class="nav__link" (click)="onNavClick()"> HOME </a>
         </li>
 
         <li>
@@ -26,7 +26,7 @@
         <li>
           <a routerLink="/contact" class="nav__link" (click)="onNavClick()"> CONTACT </a>
         </li>
-        <a routerLink="/blog">Blog</a>
+        
         <!-- <li>
           <a routerLink="/contact" class="nav__link" (click)="onNavClick()"> CONTACT </a>
         </li> -->
@@ -39,7 +39,7 @@
         <li>
           <a class="nav__link" (click)="goToProfile()">Profile</a>
         </li>
-        <a routerLink="/cart"><i class="fa fa-shopping-cart"></i> </a>
+        <!-- <a routerLink="/cart"><i class="fa fa-shopping-cart"></i> </a> -->
       </ul>
       <!-- <ul class="nav__list">
         <li><a routerLink="/dashboard" class="nav__link" (click)="closeMenu()">HOME</a></li>

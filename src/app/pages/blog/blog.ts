@@ -1,141 +1,172 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-
+import { Router } from '@angular/router';
 import { BlogService } from '../../service/blog.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-blog',
   standalone: true,
-  imports: [CommonModule, FormsModule, HttpClientModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './blog.html',
-  styleUrls: ['./blog.css']
+  styleUrls: ['./blog.css'],
 })
 export class BlogComponent implements OnInit {
-  
+  /* ====== INPUT ====== */
+  @Input() limit: number | null = null; // Dashboard: 3 | Blog page: null
 
-  // ===== UI STATES =====
-  showBlogModal = false;
-  showLoginModal = false;
+  /* ====== DATA ====== */
+  blogs: any[] = [];
+  baseUrl = `${environment.Image_URL}`;
 
-  // ===== FORM DATA =====
+  /* ====== READ BLOG MODAL ====== */
+  selectedBlog: any = null;
+  blogContent: string = '';
+
+  /* ====== ADD BLOG MODAL ====== */
+  showAddBlogModal = false;
+
   title = '';
   content = '';
   image!: File;
+
+  /* ====== WORD COUNTER ====== */
+  maxWords = 300;
   wordCount = 0;
-  imageError = '';
 
-  // ===== BLOG LIST (STATIC / API READY) =====
-  blogs: any[] = [];
+  constructor(
+    private blogService: BlogService,
+    private router: Router,
+  ) {}
 
-  constructor(private blogService: BlogService) {}
-
-  ngOnInit() {
-    this.loadBlogs(); // later API se approved blogs
+  ngOnInit(): void {
+    this.loadBlogs();
   }
 
-  // =============================
-  // OPEN BLOG MODAL (LOGIN CHECK)
-  // =============================
-  openBlogModal() {
-    if (!localStorage.getItem('token')) {
-      this.showLoginModal = true;
-      return;
-    }
-    this.showBlogModal = true;
+  /* ================= LOAD BLOGS ================= */
+  loadBlogs(): void {
+    this.blogService.getBlogs().subscribe({
+      next: (res: any[]) => {
+        this.blogs = this.limit ? res.slice(0, this.limit) : res;
+      },
+      error: (err: any) => {
+        console.error('Error loading blogs', err);
+      },
+    });
   }
 
-  closeBlogModal() {
-    this.showBlogModal = false;
-    this.title = '';
-    this.content = '';
-    this.wordCount = 0;
-    this.imageError = '';
+  /* ================= NAVIGATION ================= */
+  goToAllBlogs(): void {
+    this.router.navigate(['/blog']);
   }
 
-  // =============================
-  // IMAGE VALIDATION
-  // =============================
+  /* ================= READ BLOG ================= */
+  openReadBlog(blog: any): void {
+    this.selectedBlog = blog;
+  }
+
+  closeReadBlog(): void {
+    this.selectedBlog = null;
+  }
+
+  /* ================= ADD BLOG ================= */
+  openAddBlogModal(): void {
+    this.showAddBlogModal = true;
+  }
+
+  closeAddBlogModal(): void {
+    this.showAddBlogModal = false;
+    this.resetForm();
+  }
+
   onImage(event: any) {
-    const file = event.target.files[0];
-    if (!file) return;
+    const file = event.target.files?.[0];
 
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-    if (!allowedTypes.includes(file.type)) {
-      this.imageError = 'Only JPG, PNG, WEBP images allowed';
+    if (!file) {
+      alert('❌ No file selected');
       return;
     }
 
-    if (file.size > 2 * 1024 * 1024) {
-      this.imageError = 'Image must be under 2MB';
+    // Optional validation
+    if (!file.type.startsWith('image/')) {
+      alert('❌ Please select a valid image file');
       return;
     }
 
-    this.imageError = '';
     this.image = file;
   }
 
-  // =============================
-  // WORD COUNT (MAX 300)
-  // =============================
-  countWords() {
-    this.wordCount = this.content.trim()
-      ? this.content.trim().split(/\s+/).length
-      : 0;
-
-    if (this.wordCount > 300) {
-      this.content = this.content
-        .trim()
-        .split(/\s+/)
-        .slice(0, 300)
-        .join(' ');
-      this.wordCount = 300;
+  onContentChange(): void {
+    if (!this.content) {
+      this.wordCount = 0;
+      return;
     }
+
+    let words = this.content.trim().split(/\s+/);
+
+    if (words.length > this.maxWords) {
+      words = words.slice(0, this.maxWords);
+      this.content = words.join(' ');
+    }
+
+    this.wordCount = words.length;
   }
 
-  // =============================
-  // SUBMIT BLOG
-  // =============================
-  submitBlog() {
-    if (!this.title || !this.content || !this.image) return;
-
-    const fd = new FormData();
-    fd.append('title', this.title);
-    fd.append('content', this.content);
-    fd.append('image', this.image);
-
-    // close modal immediately
-    this.closeBlogModal();
-
-    this.blogService.addBlog(fd).subscribe({
-      next: () => this.loadBlogs(),
-      error: (err) => console.error(err)
-    });
+  isSubmitDisabled(): boolean {
+    return (
+      !this.title.trim() || !this.content.trim() || !this.image || this.wordCount > this.maxWords
+    );
   }
 
-  // =============================
-  // LOAD BLOGS (PUBLIC)
-  // =============================
- 
-  loadBlogs() {
-    this.blogService.getBlogs().subscribe({
-      next: (res) => {
-        this.blogs = res;
+  submitBlog(): void {
+    // 🔐 LOGIN CHECK
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('⚠️ Please login to add a blog');
+      this.showAddBlogModal = false;
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    // 🔴 Validation
+    if (!this.title?.trim()) {
+      alert('❌ Blog title is required');
+      return;
+    }
+
+    if (!this.content?.trim()) {
+      alert('❌ Blog content is required');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('title', this.title.trim());
+    formData.append('content', this.content.trim());
+
+    if (this.image instanceof File) {
+      formData.append('image', this.image);
+    }
+
+    this.blogService.addBlog(formData).subscribe({
+      next: () => {
+        alert('✅ Blog added successfully!');
+        this.showAddBlogModal = false;
+        this.resetForm();
+        this.loadBlogs();
       },
-      error: (err) => console.error(err)
+      error: (err) => {
+        alert('❌ Failed to add blog');
+        console.error(err);
+      },
     });
   }
 
-  // =============================
-  // LOGIN MODAL
-  // =============================
-  goToLogin() {
-    this.showLoginModal = false;
-    window.location.href = '/login';
-  }
-
-  closeLoginModal() {
-    this.showLoginModal = false;
+  /* ================= HELPERS ================= */
+  resetForm(): void {
+    this.title = '';
+    this.content = '';
+    this.wordCount = 0;
+    this.image = null as any;
   }
 }

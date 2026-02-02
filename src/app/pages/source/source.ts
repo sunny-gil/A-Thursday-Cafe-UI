@@ -18,7 +18,7 @@ export class SourceComponent implements OnInit {
   selectedIndex: number | null = null;
   quantities: number[] = [];
 
-  baseUrl = environment.API_BASE_URL;
+  baseUrl = environment.Image_URL;
 
   constructor(
     private saucerService: SaucerService,

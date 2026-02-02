@@ -1,25 +1,33 @@
-<div class="blog-container cafe-theme">
+<!-- ================= BLOG SECTION ================= -->
+<section class="blog-section cafe-theme">
   <!-- HEADER -->
   <div class="blog-header">
-    <h2 class="title">From Our Blog</h2>
-    <p class="subtitle">
-      Coffee stories, brewing tips, and everything we love about café culture ☕
-    </p>
+    <h2 class="title">Coffee & Craft</h2>
+    <p class="subtitle">An editorial on flavour, ritual, and café culture ☕</p>
 
-    <button class="blog-btn" (click)="openBlogModal()">Upload Our Blog</button>
+    <!-- ADD BLOG (sirf blog page par) -->
+    <button class="blog-btn" *ngIf="!limit" (click)="openAddBlogModal()">+ Add Blog</button>
   </div>
 
   <!-- BLOG GRID -->
   <div class="blog-grid">
     <div class="blog-card" *ngFor="let blog of blogs">
       <div class="blog-image">
-        <img [src]="'http://localhost:5000/assets/blogs/' + blog.image" />
+        <img [src]="baseUrl + '/assets/blogs/' + blog.image" />
       </div>
 
       <div class="blog-content">
-        <span class="date">{{ blog.created_at | date: 'mediumDate' }}</span>
+        <span class="date">
+          {{ blog.created_at | date: 'mediumDate' }}
+        </span>
+
         <h3>{{ blog.title }}</h3>
-        <p>{{ blog.content }}</p>
+
+        <p class="blog-excerpt">
+          {{ blog.content }}
+        </p>
+
+        <button class="read-more" (click)="openReadBlog(blog)">Read More</button>
 
         <div class="author">
           By <strong>{{ blog.author }}</strong>
@@ -28,37 +36,72 @@
     </div>
   </div>
 
-  <!-- BLOG MODAL -->
-  <!-- BLOG MODAL -->
-  <div class="modal-overlay" *ngIf="showBlogModal">
-    <div class="blog-modal">
-      <h3>Upload Your Blog ☕</h3>
+  <!-- VIEW ALL BLOGS (sirf dashboard par) -->
+  <div class="view-all-wrapper" *ngIf="limit">
+    <button class="view-all-btn" (click)="goToAllBlogs()">View All Blogs</button>
+  </div>
+</section>
+<!-- ADD BLOG MODAL -->
+<!-- ADD BLOG MODAL -->
+<div class="modal-overlay" *ngIf="showAddBlogModal">
+  <div class="read-blog-modal add-blog-modal">
+    <h3 class="modal-title">Add New Blog</h3>
 
-      <input type="text" placeholder="Blog title" [(ngModel)]="title" />
+    <div class="add-blog-body">
+      <!-- LEFT -->
+      <div class="add-blog-left">
+        <label>Blog Title</label>
+        <input type="text" name="title" placeholder="Enter blog title" [(ngModel)]="title" />
 
-      <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onImage($event)" />
-
-      <p class="error" *ngIf="imageError">{{ imageError }}</p>
-
-      <textarea
-        placeholder="Write your blog (max 300 words)"
-        [(ngModel)]="content"
-        (input)="countWords()"
-      >
-      </textarea>
-
-      <div class="word-count">{{ wordCount }}/300 words</div>
-
-      <div class="modal-actions">
-        <button class="cancel" (click)="closeBlogModal()">Cancel</button>
-        <button
-          class="submit"
-          [disabled]="!title || !content || !image || wordCount > 300"
-          (click)="submitBlog()"
-        >
-          Submit
-        </button>
+        <label>Blog Image</label>
+        <input type="file" name="image" (change)="onImage($event)" />
       </div>
+
+      <!-- RIGHT -->
+      <div class="add-blog-right">
+      
+        <textarea
+          name="content"
+          maxlength="3000"
+          [(ngModel)]="content"
+          placeholder="Write your blog content..."
+        ></textarea>
+
+        <div class="char-limit">{{ content.length }} / 3000</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="modal-footer">
+      <button class="close-btn" (click)="closeAddBlogModal()">Cancel</button>
+      <button class="blog-btn" (click)="submitBlog()">Save Blog</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= READ MORE MODAL (OUTSIDE SECTION) ================= -->
+<div class="modal-overlay" *ngIf="selectedBlog">
+  <div class="read-blog-modal">
+    <h3 class="modal-title">
+      {{ selectedBlog.title }}
+    </h3>
+
+    <span class="modal-date">
+      {{ selectedBlog.created_at | date: 'mediumDate' }}
+    </span>
+
+    <img class="modal-image" [src]="baseUrl + '/assets/blogs/' + selectedBlog.image" />
+
+    <p class="modal-content">
+      {{ selectedBlog.content }}
+    </p>
+
+    <div class="modal-footer">
+      <span class="modal-author">
+        By <strong>{{ selectedBlog.author }}</strong>
+      </span>
+      <br /><br />
+      <button class="close-btn" (click)="closeReadBlog()">Close</button>
     </div>
   </div>
 </div>

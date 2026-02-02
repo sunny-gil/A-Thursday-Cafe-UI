@@ -21,7 +21,7 @@ interface AboutItem {
 export class aboutComponent implements OnInit {
 
   aboutData!: AboutItem;
-  apiBaseUrl = environment.API_BASE_URL;
+  apiBaseUrl = environment.Image_URL;
   
 
   constructor(private aboutService: AboutService) {}

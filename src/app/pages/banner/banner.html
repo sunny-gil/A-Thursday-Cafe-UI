@@ -1,0 +1,18 @@
+<div class="banner-wrapper" *ngIf="banners.length > 0">
+
+  <div class="banner-container">
+    <img [src]="baseUrl + banners[currentIndex].image_url" alt="Banner"
+      (click)="onImageClick()"  
+    />
+  </div>
+
+  <!-- DOTS -->
+  <div class="banner-dots" *ngIf="banners.length > 1">
+    <span
+      *ngFor="let b of banners; let i = index"
+      (click)="goTo(i)"
+      [class.active]="i === currentIndex">
+    </span>
+  </div>
+
+</div>

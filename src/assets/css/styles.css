@@ -199,7 +199,7 @@ img {
 }
 
 .nav__logo {
-  width: 100px;
+  width: 180px;
   color: var(--white-color);
   font-family: var(--second-font);
   font-weight: var(--font-semi-bold);
