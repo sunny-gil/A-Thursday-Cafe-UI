@@ -32,7 +32,7 @@ export class popularComponent implements OnInit {
           this.popularList = res.data.map((item: any) => ({
             ...item,
             image: item.image
-              ? this.baseUrl + item.image
+              ? this.baseUrl +'/'+ item.image
               : 'assets/img/default.png'
           }));
         }
