@@ -21,18 +21,14 @@ interface AboutItem {
 export class aboutComponent implements OnInit {
 
   aboutData!: AboutItem;
-  // apiBaseUrl = environment.Image_URL;
-  
-
-  constructor(private aboutService: AboutService) {}
+ constructor(private aboutService: AboutService) {}
 
   ngOnInit(): void {
     this.aboutService.getAbout().subscribe({
       next: (res) => {
         // ✅ ARRAY ka first element
         if (res.success && res.data.length > 0) {
-          this.aboutData = res.data[0];
-        }
+          this.aboutData = res.data[0];        }
       },
       error: (err) => {
         console.error('About API error', err);

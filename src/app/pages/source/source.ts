@@ -18,8 +18,6 @@ export class SourceComponent implements OnInit {
   selectedIndex: number | null = null;
   quantities: number[] = [];
 
-
-
   constructor(
     private saucerService: SaucerService,
     private cartService: CartService,

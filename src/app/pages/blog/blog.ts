@@ -19,7 +19,6 @@ export class BlogComponent implements OnInit {
   /* ====== DATA ====== */
   blogs: any[] = [];
 
-
   /* ====== READ BLOG MODAL ====== */
   selectedBlog: any = null;
   blogContent: string = '';

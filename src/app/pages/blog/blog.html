@@ -13,7 +13,9 @@
   <div class="blog-grid">
     <div class="blog-card" *ngFor="let blog of blogs">
       <div class="blog-image">
+
         <img [src]="'/assets/img/' + blog.image" />
+
       </div>
 
       <div class="blog-content">
@@ -90,7 +92,9 @@
       {{ selectedBlog.created_at | date: 'mediumDate' }}
     </span>
 
+
     <img class="modal-image" [src]="'/assets/img/' + selectedBlog.image" />
+
 
     <p class="modal-content">
       {{ selectedBlog.content }}
