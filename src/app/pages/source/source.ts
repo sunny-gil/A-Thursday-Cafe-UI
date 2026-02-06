@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SaucerService } from '../../service/saucer.service';
 import { CartService } from '../../service/cart.service';
-import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
 
 @Component({
@@ -18,8 +17,6 @@ export class SourceComponent implements OnInit {
   selectedIndex: number | null = null;
   quantities: number[] = [];
 
-
-
   constructor(
     private saucerService: SaucerService,
     private cartService: CartService,
@@ -28,13 +25,13 @@ export class SourceComponent implements OnInit {
 
   ngOnInit() {
     this.saucerService.getSaucerItems().subscribe(res => {
-      this.products = res.data;
-      this.quantities = this.products.map(() => 1); // default qty = 1
+      this.products = res.data || [];
+      this.quantities = this.products.map(() => 1);
     });
   }
 
   selectItem(index: number) {
-    this.selectedIndex = index;
+    this.selectedIndex = this.selectedIndex === index ? null : index;
   }
 
   increaseQty(i: number) {
@@ -60,9 +57,7 @@ export class SourceComponent implements OnInit {
     formData.append('image', item.image);
 
     this.cartService.addToCart(formData).subscribe({
-      next: () => {
-        this.router.navigate(['/cart']);
-      },
+      next: () => this.router.navigate(['/cart']),
       error: err => console.error(err)
     });
   }

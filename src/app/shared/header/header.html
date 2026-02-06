@@ -1,74 +1,71 @@
 <header class="header" id="header">
   <nav class="nav container">
-    <a routerLink="/home" class="nav__logo">
+
+    <!-- LOGO -->
+    <a routerLink="/" class="nav__logo" (click)="closeMenu()">
       <img class="logo" src="assets/img/thursday logo png.png" alt="Logo" />
-      <!-- <img src="assets/img/Dark_Primary_A_Thursday_logo_with_Tagline_4x-100-removebg-preview.png" alt="Logo" /> -->
     </a>
 
+    <!-- MENU -->
     <div class="nav__menu" id="nav-menu" [class.show-menu]="menuOpen">
       <ul class="nav__list">
+
         <li>
-          <a routerLink="/home" class="nav__link" (click)="onNavClick()"> HOME </a>
+          <a routerLink="/home"
+             routerLinkActive="active-link"
+             class="nav__link"
+             (click)="closeMenu()">HOME</a>
         </li>
 
         <li>
-          <a routerLink="/popular" class="nav__link" (click)="onNavClick()"> POPULAR </a>
+          <a routerLink="/popular"
+             routerLinkActive="active-link"
+             class="nav__link"
+             (click)="closeMenu()">POPULAR</a>
         </li>
+
         <li>
-          <a routerLink="/about" class="nav__link" (click)="onNavClick()"> ABOUT US </a>
+          <a class="nav__link" (click)="navigate('/about')">ABOUT US</a>
+
         </li>
+
         <li>
-          <a routerLink="/products" class="nav__link" (click)="onNavClick()"> PRODUCTS </a>
+          <a routerLink="/products"
+             routerLinkActive="active-link"
+             class="nav__link"
+             (click)="closeMenu()">PRODUCTS</a>
         </li>
+
         <li>
-          <a routerLink="/source" class="nav__link" (click)="onNavClick()"> SAUCER </a>
+          <a routerLink="/source"
+             routerLinkActive="active-link"
+             class="nav__link"
+             (click)="closeMenu()">SAUCER</a>
         </li>
+
         <li>
-          <a routerLink="/contact" class="nav__link" (click)="onNavClick()"> CONTACT </a>
+          <a routerLink="/contact"
+             routerLinkActive="active-link"
+             class="nav__link"
+             (click)="closeMenu()">CONTACT</a>
         </li>
-        
-        <!-- <li>
-          <a routerLink="/contact" class="nav__link" (click)="onNavClick()"> CONTACT </a>
-        </li> -->
-        <!-- <li><a routerLink="/dashboard" class="nav__link">HOME</a></li> -->
-        <!-- <li><a routerLink="/popular" class="nav__link">POPULAR</a></li> -->
-        <!-- <li><a routerLink="/about" class="nav__link">ABOUT US</a></li>
-        <li><a routerLink="/products" class="nav__link">PRODUCTS</a></li> -->
-        <!-- <li><a routerLink="/source" class="nav__link">SAUCER</a></li> -->
-        <!-- <li><a routerLink="/contact" class="nav__link">CONTACT</a></li> -->
+
         <li>
-          <a class="nav__link" (click)="goToProfile()">Profile</a>
+          <a class="nav__link" (click)="goToProfile()">PROFILE</a>
         </li>
-        <!-- <a routerLink="/cart"><i class="fa fa-shopping-cart"></i> </a> -->
+
       </ul>
-      <!-- <ul class="nav__list">
-        <li><a routerLink="/dashboard" class="nav__link" (click)="closeMenu()">HOME</a></li>
-        <li><a routerLink="/popular" class="nav__link" (click)="closeMenu()">POPULAR</a></li>
-        <li><a routerLink="/about" class="nav__link" (click)="closeMenu()">ABOUT US</a></li>
-        <li><a routerLink="/products" class="nav__link" (click)="closeMenu()">PRODUCTS</a></li>
-        <li><a routerLink="/source" class="nav__link" (click)="closeMenu()">SAUCER</a></li>
 
-        <li><a routerLink="/contact" class="nav__link" (click)="closeMenu()">CONTACT</a></li>
-        <li><a routerLink="/profile" class="nav__link" (click)="closeMenu()">PROFILE</a></li>
-      </ul> -->
-      <!-- <ul class="nav__list">
-        <li><a href="/dashboard" class="nav__link active-link">HOME</a></li>
-        <li><a href="/popular" class="nav__link">POPULAR</a></li>
-        <li><a href="#about" class="nav__link">ABOUT US</a></li>
-        <li><a href="#products" class="nav__link">PRODUCTS</a></li>
-        <li><a href="#contact" class="nav__link">CONTACT</a></li>
-        <li><a href="#profile" class="nav__link">PROFILE</a></li>
-      </ul> -->
-
-      <!-- CLOSE -->
+      <!-- CLOSE ICON -->
       <div class="nav__close" (click)="closeMenu()">
         <i class="ri-close-large-line"></i>
       </div>
     </div>
 
-    <!-- TOGGLE -->
+    <!-- TOGGLE ICON -->
     <div class="nav__toggle" (click)="toggleMenu()">
       <i class="ri-apps-2-fill"></i>
     </div>
+
   </nav>
 </header>

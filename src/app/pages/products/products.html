@@ -1,27 +1,37 @@
 <section class="products section">
-  <h2 class="section__title">
+
+  <!-- TITLE -->
+  <h2 class="section__title cafe-title">
     Our <br />
     Products
   </h2>
 
   <div class="products__container container">
-    <article class="products__card" *ngFor="let product of products">
+
+    <article
+      class="products__card cafe-card"
+      *ngFor="let product of products; let i = index"
+      [style.animationDelay]="i * 0.15 + 's'"
+    >
       <div class="products__images">
         <div class="products__shape"></div>
 
-        <!-- STATIC ICE IMAGES -->
-
-        <img [src]="product.image" class="products__coffee" alt="{{ product.name }}" />
+        <img
+          [src]="product.image"
+          class="products__coffee cafe-float"
+          alt="{{ product.name }}"
+        />
       </div>
 
       <div class="products__data">
         <h3 class="products__name">{{ product.name }}</h3>
         <span class="products__price">₹ {{ product.price }}</span>
 
-        <button class="products__button">
+        <button class="products__button cafe-button">
           <i class="ri-shopping-bag-3-fill"></i>
         </button>
       </div>
     </article>
+
   </div>
 </section>

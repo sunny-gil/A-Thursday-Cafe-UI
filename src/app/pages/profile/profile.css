@@ -1,122 +1,219 @@
+/* ================= PAGE ================= */
+
 .page {
-    padding: 20px;
-    background: #8b3e12;
-    min-height: 100vh;
-    margin-top: 12vh;
+  padding: 20px;
+  background: #8b3e12;
+  min-height: 100vh;
+  margin-top: 12vh;
+  overflow: hidden;
 }
 
-/* LEVEL CARD */
+/* ================= LEVEL CARD ================= */
+
 .level-card {
-    background: #f6c453;
-    border-radius: 40px;
-    padding: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  background: #f6c453;
+  border-radius: 40px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* slow reveal */
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: cafeLevelReveal 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cafeLevelReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .level {
-    text-align: center;
-    opacity: 0.4;
-    transform: scale(0.9);
-    transition: 0.3s;
+  text-align: center;
+  opacity: 0.4;
+  transform: scale(0.9);
+  transition: all 0.8s ease;
 }
 
 .level img {
-    width: 36px;
+  width: 36px;
 }
 
+/* ACTIVE LEVEL – warm focus */
 .level.active {
-    opacity: 1;
-    transform: scale(1.2);
-    font-weight: bold;
+  opacity: 1;
+  transform: scale(1.2);
+  font-weight: bold;
 }
 
+/* PROGRESS LINE */
 .line {
-    width: 60px;
-    height: 4px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
+  width: 60px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
 }
 
 .line.active-line {
-    background: linear-gradient(to right, #fff, #ffd700);
+  background: linear-gradient(to right, #fff, #ffd700);
 }
 
-/* SUMMARY */
+/* ================= SUMMARY ================= */
+
 .summary {
-    display: flex;
-    gap: 15px;
-    margin: 25px 0;
+  display: flex;
+  gap: 15px;
+  margin: 30px 0;
 }
 
 .box {
-    flex: 1;
-    background: #fff;
-    padding: 18px;
-    border-radius: 14px;
-    text-align: center;
+  flex: 1;
+  background: #fff;
+  padding: 18px;
+  border-radius: 14px;
+  text-align: center;
+
+  /* slow card reveal */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: cafeCardSlow 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* stagger effect */
+.box:nth-child(1) { animation-delay: 0.4s; }
+.box:nth-child(2) { animation-delay: 0.6s; }
+.box:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes cafeCardSlow {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .box.dark {
-    background: #2f2f2f;
-    color: #fff;
+  background: #2f2f2f;
+  color: #fff;
 }
 
-/* ORDERS */
+/* ================= ORDERS ================= */
+
 .orders {
-    background: #fff;
-    border-radius: 18px;
-    padding: 20px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+
+  /* slow fade in */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cafeOrdersReveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 1s;
+}
+
+@keyframes cafeOrdersReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .orders-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
+/* FILTER BUTTONS */
+
 .filters button {
-    margin-left: 8px;
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: none;
-    background: #eee;
-    cursor: pointer;
+  margin-left: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  transition: all 0.4s ease;
 }
 
 .filters button.active {
-    background: #f6c453;
-    font-weight: bold;
+  background: #f6c453;
+  font-weight: bold;
 }
 
+/* ================= ORDER ITEM ================= */
+
 .order {
-    display: flex;
-    gap: 12px;
-    margin-top: 18px;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 12px;
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 12px;
+
+  /* smooth list entry */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cafeOrderItem 1.4s ease forwards;
+}
+
+/* stagger for order list */
+.order:nth-child(2) { animation-delay: 0.2s; }
+.order:nth-child(3) { animation-delay: 0.4s; }
+.order:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes cafeOrderItem {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .order img {
-    width: 52px;
-    height: 52px;
-    border-radius: 10px;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+
+  /* subtle float */
+  animation: coffeeFloatSlow 7s ease-in-out infinite;
 }
 
+/* ================= TEXT ================= */
+
 .info h4 {
-    margin: 0;
+  margin: 0;
 }
 
 .beans {
-    margin-top: 4px;
+  margin-top: 4px;
 }
 
 .plus {
-    color: green;
-    margin-right: 10px;
+  color: green;
+  margin-right: 10px;
 }
 
 .minus {
-    color: red;
+  color: red;
+}
+
+/* ================= FLOAT (CAFÉ FEEL) ================= */
+
+@keyframes coffeeFloatSlow {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .summary {
+    flex-direction: column;
+  }
+
+  .line {
+    width: 30px;
+  }
 }

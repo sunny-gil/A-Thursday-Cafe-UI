@@ -1,21 +1,38 @@
-<section class="about section" *ngIf="aboutData">
-  <div class="about__container container grid">
+<section class="about section">
 
-    <div class="about__data">
-      <h2 class="section__title">
+  <!-- ☕ LOADER -->
+  <div class="about__loader" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- ERROR -->
+  <p class="about__error" *ngIf="!isLoading && errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <!-- ☕ CONTENT -->
+  <div
+    class="about__container container grid"
+    *ngIf="!isLoading && aboutData"
+  >
+
+    <!-- TEXT -->
+    <div class="about__data cafe-text">
+      <h2 class="section__title cafe-line">
         LEARN MORE <br /> ABOUT US
       </h2>
 
-      <p class="about__description">
+      <p class="about__description cafe-line delay-1">
         {{ aboutData.description }}
       </p>
 
-      <a routerLink="/products" class="button">
+      <a routerLink="/products" class="button cafe-line delay-2">
         The Best Coffees
       </a>
     </div>
 
-    <div class="about__images">
+    <!-- IMAGE -->
+    <div class="about__images cafe-image">
       <div class="about__shape"></div>
 
       <img

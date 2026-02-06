@@ -1,14 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { AboutService } from '../../service/about.service';
-import { environment } from '../../../environments/environment';
 
 interface AboutItem {
-
   title: string;
   description: string;
   image: string;
-
 }
 
 @Component({
@@ -20,22 +17,25 @@ interface AboutItem {
 })
 export class aboutComponent implements OnInit {
 
-  aboutData!: AboutItem;
-  // apiBaseUrl = environment.Image_URL;
-  
+  aboutData: AboutItem | null = null;
+  isLoading = true;
+  errorMessage = '';
 
   constructor(private aboutService: AboutService) {}
 
   ngOnInit(): void {
     this.aboutService.getAbout().subscribe({
       next: (res) => {
-        // ✅ ARRAY ka first element
         if (res.success && res.data.length > 0) {
           this.aboutData = res.data[0];
+        } else {
+          this.errorMessage = 'No about data found';
         }
+        this.isLoading = false;
       },
-      error: (err) => {
-        console.error('About API error', err);
+      error: () => {
+        this.errorMessage = 'Failed to load about section';
+        this.isLoading = false;
       }
     });
   }

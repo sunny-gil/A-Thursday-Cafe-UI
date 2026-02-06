@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -13,16 +12,7 @@ export class HeaderComponent {
 
   menuOpen = false;
 
-  constructor(private router: Router) {
-    // this.router.events
-    //   .pipe(filter(event => event instanceof NavigationEnd))
-    //   .subscribe(() => {
-    //     this.closeMenu(); // 🔥 navigation ke baad menu close
-    //   });
-  }
-  onNavClick() {
-  this.menuOpen = false;   // 🔥 close menu first
-}
+  constructor(private router: Router) {}
 
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
@@ -32,14 +22,33 @@ export class HeaderComponent {
     this.menuOpen = false;
   }
 
+  /**
+   * 🔥 MAIN FIX
+   * Same route par bhi click hone par
+   * API first click me hi chale
+   */
+  navigate(path: string) {
+    this.closeMenu();
+
+    if (this.router.url === path) {
+      // force reload same route
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+        this.router.navigate([path]);
+      });
+    } else {
+      this.router.navigate([path]);
+    }
+  }
 
   goToProfile() {
-  const token = localStorage.getItem('token');
+    const token = localStorage.getItem('token');
 
-  if (token) {
-    this.router.navigate(['/profile']);
-  } else {
-    this.router.navigate(['/login']);
+    this.closeMenu();
+
+    if (token) {
+      this.navigate('/profile');
+    } else {
+      this.navigate('/login');
+    }
   }
-}
 }

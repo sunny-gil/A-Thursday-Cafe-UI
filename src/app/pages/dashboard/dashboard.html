@@ -1,52 +1,49 @@
-<!-- ================= TOP BANNER ================= -->
 <app-banner></app-banner>
 
-<!-- ================= HOME / HERO ================= -->
-<section class="home section" *ngIf="homeData">
-  <div class="home__container container">
+<section class="home section cafe-section">
+  <ng-container *ngIf="homeData">
 
-    <h1 class="home__title">
-      {{ homeData.home__title }}
-    </h1>
+    <div class="home__container container">
 
-    <div class="home__images">
-      <!-- <div class="home__shape"></div> -->
+      <h1 class="home__title cafe-title">
+        {{ homeData.home__title }}
+      </h1>
 
-      <img [src]="homeData.home__images.home__splash" class="home__splash">
-      <img [src]="homeData.home__images.home__coffee" class="home__coffee">
-      <img [src]="homeData.home__images.home__bean_1" class="home__bean-1">
-      <img [src]="homeData.home__images.home__bean_2" class="home__bean-2">
-      <img [src]="homeData.home__images.home__ice_1" class="home__ice-1">
-      <img [src]="homeData.home__images.home__ice_2" class="home__ice-2">
-      <img [src]="homeData.home__images.home__leaf" class="home__leaf">
+      <div class="home__images cafe-image">
+        <div class="home__shape"></div>
+
+        <img [src]="homeData.home__images.home__splash" class="home__splash">
+        <img [src]="homeData.home__images.home__coffee" class="home__coffee">
+        <img [src]="homeData.home__images.home__bean_1" class="home__bean-1">
+        <img [src]="homeData.home__images.home__bean_2" class="home__bean-2">
+        <img [src]="homeData.home__images.home__ice_1" class="home__ice-1">
+        <img [src]="homeData.home__images.home__ice_2" class="home__ice-2">
+        <img [src]="homeData.home__images.home__leaf" class="home__leaf">
+      </div>
+
+      <div class="home__data">
+        <p class="home__description">
+          {{ homeData.home__description }}
+        </p>
+
+        <a [href]="homeData.button.link" class="button">
+          {{ homeData.button.text }}
+        </a>
+      </div>
+
+      <img
+        [src]="homeData.home__images.home__sticker"
+        class="home__sticker"
+      >
+
     </div>
-
-    <div class="home__data">
-      <p class="home__description">
-        {{ homeData.home__description }}
-      </p>
-
-      <a [href]="homeData.button.link" class="button">
-        {{ homeData.button.text }}
-      </a>
-    </div>
-
-    <img
-      [src]="homeData.home__images.home__sticker"
-      class="home__sticker"
-    >
-
-  </div>
+  </ng-container>
 </section>
 
-<!-- ================= VIDEO ================= -->
-<app-video-slide></app-video-slide>
-
-<!-- ================= OTHER SECTIONS ================= -->
-<app-blog [limit]="3"></app-blog>
-<app-popular></app-popular>
-<app-about></app-about>
-<app-feedback-slider></app-feedback-slider>
-<app-products></app-products>
-<app-source></app-source>
-<!-- <app-contact></app-contact> -->
+<div class="cafe-section"><app-video-slide></app-video-slide></div>
+<div class="cafe-section"><app-blog [limit]="3"></app-blog></div>
+<div class="cafe-section"><app-popular></app-popular></div>
+<div class="cafe-section"><app-about></app-about></div>
+<div class="cafe-section"><app-feedback-slider></app-feedback-slider></div>
+<div class="cafe-section"><app-products></app-products></div>
+<div class="cafe-section"><app-source></app-source></div>

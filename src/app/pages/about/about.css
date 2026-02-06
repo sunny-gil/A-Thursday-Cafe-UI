@@ -1,8 +1,39 @@
-/* ================= ABOUT SECTION FIX ================= */
+/* ================= BASE ================= */
 
 .about {
   background-color: #9d3f0c;
+  position: relative;
+  overflow: hidden;
 }
+
+/* ================= LOADER ================= */
+
+.about__loader {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+.about__loader .spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e6d3a3;
+  border-top: 4px solid #f5e3b3;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.about__error {
+  text-align: center;
+  color: #fff;
+  padding: 2rem;
+}
+
+/* ================= CONTENT ================= */
 
 .about__container {
   display: grid;
@@ -54,15 +85,75 @@
   height: 420px;
   background-color: #fff5db;
   border-radius: 50%;
+  animation: warmPulse 6s ease-in-out infinite;
 }
 
 .about__coffee {
   position: absolute;
   width: 360px;
   max-width: 90%;
+  animation: coffeeFloat 6s ease-in-out infinite;
+}
+
+/* ================= ☕ CAFE ANIMATIONS ================= */
+
+/* TEXT – slow line by line reveal */
+.cafe-text {
+  overflow: hidden;
+}
+
+.cafe-line {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cafeTextReveal 1.3s ease forwards;
+}
+
+.cafe-line.delay-1 {
+  animation-delay: 0.6s;
+}
+
+.cafe-line.delay-2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes cafeTextReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* IMAGE – soft scale in */
+.cafe-image {
+  opacity: 0;
+  transform: scale(0.96);
+  animation: coffeeReveal 1.8s ease forwards;
+  animation-delay: 0.8s;
+}
+
+@keyframes coffeeReveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* FLOATING COFFEE (steam feel) */
+@keyframes coffeeFloat {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* WARM BACKGROUND PULSE */
+@keyframes warmPulse {
+  0%   { transform: scale(1); opacity: 1; }
+  50%  { transform: scale(1.05); opacity: 0.95; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 /* ================= DESKTOP ================= */
+
 @media screen and (min-width: 992px) {
   .about__container {
     grid-template-columns: 1fr 1fr;
@@ -74,6 +165,7 @@
 }
 
 /* ================= MOBILE ================= */
+
 @media screen and (max-width: 768px) {
   .about__container {
     grid-template-columns: 1fr;

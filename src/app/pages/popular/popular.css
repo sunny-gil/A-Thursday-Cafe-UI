@@ -5,11 +5,9 @@
 .popular {
   width: 100%;
   background-color: #9c3f0a;
-  /* brown outer bg */
   padding: 2rem 0;
   overflow-x: hidden;
   margin-top: 5rem;
-
 }
 
 .popular .section__title {
@@ -37,6 +35,9 @@
 .popular__swiper {
   overflow-x: auto;
   padding-bottom: 1rem;
+
+  /* 🔥 prevent blank collapse before API */
+  min-height: 320px;
 }
 
 .swiper-wrapper {
@@ -54,6 +55,20 @@
   display: grid;
   row-gap: 1.2rem;
   text-align: center;
+
+  /* 🔥 smooth appear animation */
+  opacity: 0;
+  transform: translateY(30px);
+  animation: popularFadeUp 0.6s ease forwards;
+}
+
+/* stagger effect handled via inline delay in HTML */
+
+@keyframes popularFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =====================================================
@@ -85,7 +100,6 @@
 
 .popular__coffee {
   width: 100%;
-  height: 100%;
   height: auto;
   z-index: 2;
 }
@@ -122,7 +136,7 @@
 }
 
 /* =====================================================
-   BUTTON
+   BUTTON (unchanged)
 ===================================================== */
 
 .button {
@@ -133,6 +147,31 @@
   font-size: 0.9rem;
   border-radius: 6px;
   text-decoration: none;
+}
+
+/* =====================================================
+   LOADER (NON-INTRUSIVE)
+===================================================== */
+
+.popular .loader {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.popular .spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #e3d3a3;
+  border-top: 4px solid #9c3f0a;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* =====================================================
@@ -174,7 +213,6 @@
 
 @media (max-width: 900px) {
   .popular__container {
-    /* margin: 0 2rem; */
     margin-top: 15%;
   }
 }

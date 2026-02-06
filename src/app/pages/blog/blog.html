@@ -6,7 +6,13 @@
     <p class="subtitle">An editorial on flavour, ritual, and café culture ☕</p>
 
     <!-- ADD BLOG (sirf blog page par) -->
-    <button class="blog-btn" *ngIf="!limit" (click)="openAddBlogModal()">+ Add Blog</button>
+    <button
+      class="blog-btn"
+      *ngIf="!limit"
+      (click)="openAddBlogModal()"
+    >
+      + Add Blog
+    </button>
   </div>
 
   <!-- BLOG GRID -->
@@ -27,7 +33,9 @@
           {{ blog.content }}
         </p>
 
-        <button class="read-more" (click)="openReadBlog(blog)">Read More</button>
+        <button class="read-more" (click)="openReadBlog(blog)">
+          Read More
+        </button>
 
         <div class="author">
           By <strong>{{ blog.author }}</strong>
@@ -36,72 +44,61 @@
     </div>
   </div>
 
-  <!-- VIEW ALL BLOGS (sirf dashboard par) -->
+  <!-- VIEW ALL BLOGS (dashboard only) -->
   <div class="view-all-wrapper" *ngIf="limit">
-    <button class="view-all-btn" (click)="goToAllBlogs()">View All Blogs</button>
+    <button class="view-all-btn" (click)="goToAllBlogs()">
+      View All Blogs
+    </button>
   </div>
 </section>
-<!-- ADD BLOG MODAL -->
-<!-- ADD BLOG MODAL -->
+
+<!-- ================= ADD BLOG MODAL ================= -->
 <div class="modal-overlay" *ngIf="showAddBlogModal">
   <div class="read-blog-modal add-blog-modal">
     <h3 class="modal-title">Add New Blog</h3>
 
     <div class="add-blog-body">
-      <!-- LEFT -->
       <div class="add-blog-left">
         <label>Blog Title</label>
-        <input type="text" name="title" placeholder="Enter blog title" [(ngModel)]="title" />
+        <input type="text" [(ngModel)]="title" />
 
         <label>Blog Image</label>
-        <input type="file" name="image" (change)="onImage($event)" />
+        <input type="file" (change)="onImage($event)" />
       </div>
 
-      <!-- RIGHT -->
       <div class="add-blog-right">
-      
         <textarea
-          name="content"
           maxlength="3000"
           [(ngModel)]="content"
-          placeholder="Write your blog content..."
         ></textarea>
 
         <div class="char-limit">{{ content.length }} / 3000</div>
       </div>
     </div>
 
-    <!-- FOOTER -->
     <div class="modal-footer">
-      <button class="close-btn" (click)="closeAddBlogModal()">Cancel</button>
-      <button class="blog-btn" (click)="submitBlog()">Save Blog</button>
+      <button class="close-btn" (click)="closeAddBlogModal()">
+        Cancel
+      </button>
+      <button class="blog-btn" (click)="submitBlog()">
+        Save Blog
+      </button>
     </div>
   </div>
 </div>
 
-<!-- ================= READ MORE MODAL (OUTSIDE SECTION) ================= -->
+<!-- ================= READ BLOG MODAL ================= -->
 <div class="modal-overlay" *ngIf="selectedBlog">
   <div class="read-blog-modal">
-    <h3 class="modal-title">
-      {{ selectedBlog.title }}
-    </h3>
+    <h3>{{ selectedBlog.title }}</h3>
 
-    <span class="modal-date">
-      {{ selectedBlog.created_at | date: 'mediumDate' }}
-    </span>
+    <img
+      class="modal-image"
+      [src]="'/assets/img/' + selectedBlog.image"
+    />
 
-    <img class="modal-image" [src]="'/assets/img/' + selectedBlog.image" />
+    <p>{{ selectedBlog.content }}</p>
 
-    <p class="modal-content">
-      {{ selectedBlog.content }}
-    </p>
-
-    <div class="modal-footer">
-      <span class="modal-author">
-        By <strong>{{ selectedBlog.author }}</strong>
-      </span>
-      <br /><br />
-      <button class="close-btn" (click)="closeReadBlog()">Close</button>
-    </div>
+    <button class="close-btn" (click)="closeReadBlog()">Close</button>
   </div>
 </div>

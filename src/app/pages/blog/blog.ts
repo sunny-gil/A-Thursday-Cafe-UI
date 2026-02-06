@@ -1,9 +1,13 @@
-import { Component, Input, OnInit } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  AfterViewInit
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BlogService } from '../../service/blog.service';
-import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-blog',
@@ -12,161 +16,108 @@ import { environment } from '../../../environments/environment';
   templateUrl: './blog.html',
   styleUrls: ['./blog.css'],
 })
-export class BlogComponent implements OnInit {
-  /* ====== INPUT ====== */
-  @Input() limit: number | null = null; // Dashboard: 3 | Blog page: null
+export class BlogComponent
+  implements OnInit, AfterViewInit {
 
-  /* ====== DATA ====== */
+  @Input() limit: number | null = null;
+
   blogs: any[] = [];
-
-
-  /* ====== READ BLOG MODAL ====== */
   selectedBlog: any = null;
-  blogContent: string = '';
 
-  /* ====== ADD BLOG MODAL ====== */
   showAddBlogModal = false;
 
   title = '';
   content = '';
   image!: File;
 
-  /* ====== WORD COUNTER ====== */
-  maxWords = 300;
-  wordCount = 0;
-
   constructor(
     private blogService: BlogService,
-    private router: Router,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     this.loadBlogs();
   }
 
-  /* ================= LOAD BLOGS ================= */
+  ngAfterViewInit(): void {
+    this.initScrollAnimation();
+  }
+
+  /* ================= LOAD ================= */
   loadBlogs(): void {
-    this.blogService.getBlogs().subscribe({
-      next: (res: any[]) => {
-        this.blogs = this.limit ? res.slice(0, this.limit) : res;
-      },
-      error: (err: any) => {
-        console.error('Error loading blogs', err);
-      },
+    this.blogService.getBlogs().subscribe(res => {
+      this.blogs = this.limit ? res.slice(0, this.limit) : res;
+
+      // wait DOM render
+      setTimeout(() => this.initScrollAnimation(), 100);
     });
   }
 
-  /* ================= NAVIGATION ================= */
-  goToAllBlogs(): void {
-    this.router.navigate(['/blog']);
+  /* ================= SCROLL ANIMATION ================= */
+  private initScrollAnimation(): void {
+    const cards = document.querySelectorAll('.blog-card');
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    cards.forEach(card => observer.observe(card));
   }
 
-  /* ================= READ BLOG ================= */
-  openReadBlog(blog: any): void {
+  /* ================= NAV ================= */
+  goToAllBlogs() {
+    this.router.navigate(['/blogs']);
+  }
+
+  /* ================= MODALS ================= */
+  openReadBlog(blog: any) {
     this.selectedBlog = blog;
   }
 
-  closeReadBlog(): void {
+  closeReadBlog() {
     this.selectedBlog = null;
   }
 
-  /* ================= ADD BLOG ================= */
-  openAddBlogModal(): void {
+  openAddBlogModal() {
     this.showAddBlogModal = true;
   }
 
-  closeAddBlogModal(): void {
+  closeAddBlogModal() {
     this.showAddBlogModal = false;
     this.resetForm();
   }
 
-  onImage(event: any) {
-    const file = event.target.files?.[0];
-
-    if (!file) {
-      alert('❌ No file selected');
-      return;
-    }
-
-    // Optional validation
-    if (!file.type.startsWith('image/')) {
-      alert('❌ Please select a valid image file');
-      return;
-    }
-
-    this.image = file;
+  onImage(e: any) {
+    this.image = e.target.files[0];
   }
 
-  onContentChange(): void {
-    if (!this.content) {
-      this.wordCount = 0;
+  submitBlog() {
+    if (!localStorage.getItem('token')) {
+      alert('Login required');
       return;
     }
 
-    let words = this.content.trim().split(/\s+/);
+    const fd = new FormData();
+    fd.append('title', this.title);
+    fd.append('content', this.content);
+    fd.append('image', this.image);
 
-    if (words.length > this.maxWords) {
-      words = words.slice(0, this.maxWords);
-      this.content = words.join(' ');
-    }
-
-    this.wordCount = words.length;
-  }
-
-  isSubmitDisabled(): boolean {
-    return (
-      !this.title.trim() || !this.content.trim() || !this.image || this.wordCount > this.maxWords
-    );
-  }
-
-  submitBlog(): void {
-    // 🔐 LOGIN CHECK
-    const token = localStorage.getItem('token');
-    if (!token) {
-      alert('⚠️ Please login to add a blog');
-      this.showAddBlogModal = false;
-      this.router.navigate(['/login']);
-      return;
-    }
-
-    // 🔴 Validation
-    if (!this.title?.trim()) {
-      alert('❌ Blog title is required');
-      return;
-    }
-
-    if (!this.content?.trim()) {
-      alert('❌ Blog content is required');
-      return;
-    }
-
-    const formData = new FormData();
-    formData.append('title', this.title.trim());
-    formData.append('content', this.content.trim());
-
-    if (this.image instanceof File) {
-      formData.append('image', this.image);
-    }
-
-    this.blogService.addBlog(formData).subscribe({
-      next: () => {
-        alert('✅ Blog added successfully!');
-        this.showAddBlogModal = false;
-        this.resetForm();
-        this.loadBlogs();
-      },
-      error: (err) => {
-        alert('❌ Failed to add blog');
-        console.error(err);
-      },
+    this.blogService.addBlog(fd).subscribe(() => {
+      this.closeAddBlogModal();
+      this.loadBlogs();
     });
   }
 
-  /* ================= HELPERS ================= */
-  resetForm(): void {
+  resetForm() {
     this.title = '';
     this.content = '';
-    this.wordCount = 0;
     this.image = null as any;
   }
 }

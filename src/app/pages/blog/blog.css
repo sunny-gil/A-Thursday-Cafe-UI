@@ -326,5 +326,38 @@
   .close-btn {
     width: 100%;
   }
+}/* ================= SCROLL CAFÉ ANIMATION (ADD-ON) ================= */
+
+/* Card stays visible */
+.blog-card {
+  transition:
+    transform 1.4s ease,
+    box-shadow 1.4s ease;
 }
+
+/* Triggered on scroll */
+.blog-card.animate {
+  transform: translateY(0);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+}
+
+/* Soft hover lift */
+.blog-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Slow coffee-breathing image */
+.blog-card.animate img {
+  animation: cafeFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes cafeFloat {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
 

@@ -1,32 +1,60 @@
-/* ===== PRODUCTS SECTION FIX ===== */
+/* ===== PRODUCTS SECTION BASE ===== */
 
 .products {
   background-color: #9d3f0c;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .products .section__title {
   color: #f5e3b3;
+  text-align: center;
+
+  /* café title animation */
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: cafeTitle 1.4s ease forwards;
 }
 
-/* IMPORTANT FIX */
+@keyframes cafeTitle {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== GRID ===== */
+
 .products__container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  /* 👈 THIS WAS MISSING */
   gap: 2rem;
   padding-bottom: 4rem;
 }
 
-/* CARD */
+/* ===== CARD ===== */
+
 .products__card {
   background-color: #8a3508;
   padding: 1.5rem;
   border-radius: 12px;
   position: relative;
+
+  /* café stagger animation */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: cafeCard 1s ease forwards;
 }
 
-/* IMAGE AREA */
+@keyframes cafeCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== IMAGE AREA ===== */
+
 .products__images {
   position: relative;
   display: flex;
@@ -34,6 +62,7 @@
   align-items: center;
   width: 160px;
   height: 160px;
+  margin-inline: auto;
 }
 
 .products__shape {
@@ -41,7 +70,7 @@
   height: 160px;
   background-color: #fff5db;
   border-radius: 50%;
-  z-index: -1;
+  animation: warmPulse 6s ease-in-out infinite;
 }
 
 .products__coffee {
@@ -50,7 +79,19 @@
   height: 100%;
 }
 
-/* TEXT */
+/* ☕ FLOATING COFFEE (STEAM FEEL) */
+.cafe-float {
+  animation: coffeeFloat 6s ease-in-out infinite;
+}
+
+@keyframes coffeeFloat {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== TEXT ===== */
+
 .products__name {
   color: #fff;
   margin-top: 1.5rem;
@@ -60,7 +101,8 @@
   color: #f5e3b3;
 }
 
-/* BUTTON */
+/* ===== BUTTON ===== */
+
 .products__button {
   position: absolute;
   right: 1rem;
@@ -72,6 +114,27 @@
   border-radius: 50%;
   border: none;
   cursor: pointer;
+
+  /* subtle pop */
+  transform: scale(0.8);
+  opacity: 0;
+  animation: buttonPop 0.6s ease forwards;
+  animation-delay: 0.8s;
+}
+
+@keyframes buttonPop {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ===== WARM BACKGROUND ===== */
+
+@keyframes warmPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
 }
 
 /* ===== RESPONSIVE ===== */

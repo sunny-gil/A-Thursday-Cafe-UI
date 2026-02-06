@@ -1,189 +1,101 @@
-/* ================= GLOBAL ================= */
-.section {
-  width: 100%;
-  overflow: hidden;
+/* ================= CAFÉ SCROLL BASE ================= */
+
+.cafe-section {
+  opacity: 1;
+  transform: translateY(48px);
+  transition:
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.6s ease;
 }
 
-/* ================= BANNER ================= */
-app-banner {
-  display: block;
-  margin-bottom: 3rem;
+.cafe-section.in-view {
+  transform: translateY(0);
+  opacity: 1;
 }
 
-/* ================= HOME ================= */
-.home {
-  background-color: var(--body-color);
-  padding: 3rem 0 6rem;
+/* ================= HOME SPECIAL ================= */
+
+.cafe-title {
+  transform: translateY(36px);
+  opacity: 0.95;
+  transition: transform 1.8s ease, opacity 1.8s ease;
 }
 
-.home__container {
-  position: relative;
-  max-width: 1100px;
-  margin: auto;
-  display: grid;
-  justify-items: center;
-  row-gap: 2.5rem;
+.cafe-section.in-view .cafe-title {
+  transform: translateY(0);
+  opacity: 1;
 }
 
-/* ---------- TITLE ---------- */
-.home__title {
-  color: var(--white-color);
-  font-size: 3.5rem;
-  font-weight: 900;
-  text-align: center;
-  line-height: 1.1;
+.cafe-image {
+  transform: scale(0.96);
+  transition: transform 2s ease;
 }
 
-/* ---------- IMAGES ---------- */
-.home__images {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  height: 420px;
+.cafe-section.in-view .cafe-image {
+  transform: scale(1);
 }
+
+/* ================= FLOATING COFFEE ================= */
+
+.home__coffee,
+.home__bean-1,
+.home__bean-2,
+.home__ice-1,
+.home__ice-2,
+.home__leaf {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* ================= WARM BACKGROUND ================= */
 
 .home__shape {
-  width: 100%;
-  height: 100%;
-  background-color: var(--first-color);
-  border-radius: 50%;
+  animation: warmPulse 8s ease-in-out infinite;
 }
 
-.home__images img {
-  position: absolute;
-}
-
-.home__coffee {
-  width: 180px;
-  top: -3rem;
-  right: 3rem;
-  rotate: 10deg;
-}
-
-.home__splash {
-  width: 420px;
-  left: -4rem;
-  bottom: 1rem;
-}
-
-.home__bean-1 {
-  width: 40px;
-  top: 1rem;
-  left: 1rem;
-}
-
-.home__bean-2 {
-  width: 40px;
-  right: 2rem;
-  bottom: 5rem;
-}
-
-.home__ice-1 {
-  width: 50px;
-  left: 2rem;
-  bottom: 3rem;
-}
-
-.home__ice-2 {
-  width: 40px;
-  top: 4rem;
-  right: 1.5rem;
-}
-
-.home__leaf {
-  width: 60px;
-  right: 5rem;
-  bottom: -1rem;
-}
-
-/* ---------- CONTENT ---------- */
-.home__data {
-  text-align: center;
-  max-width: 320px;
-}
-
-.home__description {
-  color: var(--white-color);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-
-/* ---------- STICKER ---------- */
-.home__sticker {
-  position: absolute;
-  width: 90px;
-  top: 1rem;
-  right: 1rem;
-  rotate: 15deg;
-}
-
-/* ================= BUTTON ================= */
-.button {
-  display: inline-block;
-  padding: 1rem 2rem;
-  background-color: var(--first-color-alt);
-  color: var(--white-color);
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-.button:hover {
-  background-color: var(--dark-color);
-  transform: translateY(-2px);
-}
-
-/* ================= VIDEO ================= */
-app-video-slide {
-  display: block;
-  max-width: 1100px;
-  margin: 0 auto 4rem;
-  padding: 0 1rem;
+@keyframes warmPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
 }
 
 /* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
-  .home__title {
-    font-size: 2.5rem;
+
+/* TABLET */
+@media (max-width: 992px) {
+  .cafe-section {
+    transform: translateY(36px);
+    transition-duration: 1.4s;
   }
 
-  .home__images {
-    max-width: 300px;
-    height: 300px;
-  }
-
-  .home__coffee {
-    width: 140px;
-  }
-
-  .home__splash {
-    width: 300px;
-  }
-
-  .home__sticker {
-    width: 60px;
+  .cafe-title {
+    transform: translateY(28px);
   }
 }
 
-@media (min-width: 1150px) {
-  .home__title {
-    font-size: 5rem;
+/* MOBILE */
+@media (max-width: 600px) {
+  .cafe-section {
+    transform: translateY(24px);
+    transition-duration: 1.2s;
   }
 
-  .home__images {
-    max-width: 520px;
-    height: 520px;
+  .cafe-title {
+    transform: translateY(20px);
   }
 
-  .home__coffee {
-    width: 260px;
-  }
-
-  .home__splash {
-    width: 620px;
-  }
-
-  .home__sticker {
-    width: 150px;
-    top: 6rem;
+  /* lighter floating for mobile */
+  .home__coffee,
+  .home__bean-1,
+  .home__bean-2,
+  .home__ice-1,
+  .home__ice-2,
+  .home__leaf {
+    animation-duration: 5s;
   }
 }

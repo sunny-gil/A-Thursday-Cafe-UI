@@ -1,15 +1,17 @@
 <section class="source">
-  <h2 class="title">Our Special Items</h2>
+  <h2 class="title cafe-title">Our Special Items</h2>
 
   <div class="card-grid">
     <div
-      class="card"
+      class="card cafe-card"
       *ngFor="let item of products; let i = index"
+      [style.animationDelay]="i * 0.15 + 's'"
       (click)="selectItem(i)"
+      [class.active]="selectedIndex === i"
     >
       <img
         [src]="item.image"
-        class="source-image"
+        class="source-image cafe-float"
         alt="{{ item.name }}"
       />
 
@@ -17,33 +19,23 @@
       <p class="desc">{{ item.description }}</p>
       <span class="price">₹{{ item.price }}</span>
 
-      <!-- ADD TO CART -->
-      <button
-        class="buy-btn"
-        *ngIf="selectedIndex === i"
-      >
-        Add to Cart
-      </button>
+      <!-- ACTION AREA -->
+      <div class="card-actions" *ngIf="selectedIndex === i" (click)="$event.stopPropagation()">
 
-      <!-- QUANTITY CONTROLS -->
-      <div
-        class="qty-box"
-        *ngIf="selectedIndex === i"
-        (click)="$event.stopPropagation()"
-      >
-        <button (click)="decreaseQty(i)">−</button>
-        <span>{{ quantities[i] }}</span>
-        <button (click)="increaseQty(i)">+</button>
+        <div class="qty-box">
+          <button (click)="decreaseQty(i)">−</button>
+          <span>{{ quantities[i] }}</span>
+          <button (click)="increaseQty(i)">+</button>
+        </div>
+
+        <button
+          class="confirm-btn"
+          (click)="addToCart(item, i, $event)"
+        >
+          Add to Cart
+        </button>
+
       </div>
-
-      <!-- CONFIRM -->
-      <button
-        class="confirm-btn"
-        *ngIf="selectedIndex === i"
-        (click)="addToCart(item, i, $event)"
-      >
-        Confirm
-      </button>
     </div>
   </div>
 </section>

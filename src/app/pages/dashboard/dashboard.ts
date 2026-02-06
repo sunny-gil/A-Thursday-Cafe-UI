@@ -1,47 +1,70 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  AfterViewInit
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardService } from '../../service/dashboard.service';
+
+import { BannerComponent } from '../banner/banner';
+import { VideoSlideComponent } from '../video-slide/video-slide';
+import { BlogComponent } from '../blog/blog';
 import { popularComponent } from '../popular/popular';
 import { aboutComponent } from '../about/about';
+import { FeedbackComponent } from '../feedback-slider/feedback-slider';
 import { ProductsComponent } from '../products/products';
 import { SourceComponent } from '../source/source';
-import { FeedbackComponent } from '../feedback-slider/feedback-slider';
-import { BlogComponent } from '../blog/blog';
-import { BannerComponent } from "../banner/banner";
-import { VideoSlideComponent } from "../video-slide/video-slide";
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
     CommonModule,
+    BannerComponent,
+    VideoSlideComponent,
+    BlogComponent,
     popularComponent,
     aboutComponent,
+    FeedbackComponent,
     ProductsComponent,
-    SourceComponent,
-    FeedbackComponent,
-    FeedbackComponent,
-    BlogComponent,
-    BannerComponent,
-    VideoSlideComponent
-],
+    SourceComponent
+  ],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, AfterViewInit {
+
   homeData: any = null;
 
   constructor(private dashboardService: DashboardService) {}
 
-  ngOnInit() {
-    this.dashboardService.getHomeData().subscribe({
-      next: (res) => {
-        console.log('API DATA:', res); // 🔥 DEBUG
-        this.homeData = res.data;
-      },
-      error: (err) => {
-        console.error('API ERROR:', err);
-      },
+  ngOnInit(): void {
+    this.dashboardService.getHomeData().subscribe(res => {
+      this.homeData = res.data;
     });
+  }
+
+  ngAfterViewInit(): void {
+
+    const isMobile = window.innerWidth <= 600;
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          } else {
+            entry.target.classList.remove('in-view');
+          }
+        });
+      },
+      {
+        threshold: isMobile ? 0.15 : 0.25
+      }
+    );
+
+    document
+      .querySelectorAll('.cafe-section')
+      .forEach(section => observer.observe(section));
   }
 }
