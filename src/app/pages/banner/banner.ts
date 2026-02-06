@@ -12,7 +12,6 @@ import { environment } from '../../../environments/environment';
 })
 export class BannerComponent implements OnInit, OnDestroy {
 
-  baseUrl = environment.Image_URL;
   banners: any[] = [];
   currentIndex = 0;
   intervalId: any;

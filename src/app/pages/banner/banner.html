@@ -1,7 +1,7 @@
 <div class="banner-wrapper" *ngIf="banners.length > 0">
 
   <div class="banner-container">
-    <img [src]="baseUrl + banners[currentIndex].image_url" alt="Banner"
+    <img [src]="banners[currentIndex].image_url" alt="Banner"
       (click)="onImageClick()"  
     />
   </div>

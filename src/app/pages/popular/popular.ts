@@ -13,7 +13,6 @@ import { environment } from '../../../environments/environment';
 export class popularComponent implements OnInit {
 
   popularList: any[] = [];
-  baseUrl = environment.Image_URL;
 
   isLoading = true;
   errorMessage = '';
@@ -32,7 +31,7 @@ export class popularComponent implements OnInit {
           this.popularList = res.data.map((item: any) => ({
             ...item,
             image: item.image
-              ? this.baseUrl +'/'+ item.image
+              ? item.image
               : 'assets/img/default.png'
           }));
         }

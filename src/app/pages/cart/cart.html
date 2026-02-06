@@ -8,7 +8,7 @@
   <div class="cart-list">
     <div class="cart-card" *ngFor="let item of cartItems">
       <img
-        [src]="baseUrl + '/' + item.image"
+        [src]="item.image"
         alt="{{ item.name }}"
         class="cart-image"
       />

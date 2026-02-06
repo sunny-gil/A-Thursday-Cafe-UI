@@ -13,7 +13,7 @@ import { environment } from '../../../environments/environment';
 export class contactComponent implements OnInit {
 
   contact!: any;
-  baseUrl = environment.API_BASE_URL;
+
 
   constructor(private contactService: ContactService) {}
 

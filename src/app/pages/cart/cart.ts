@@ -13,7 +13,6 @@ import { environment } from '../../../environments/environment';
 export class CartComponent implements OnInit {
 
   cartItems: any[] = [];
-  baseUrl = environment.API_BASE_URL;
 
   constructor(private cartService: CartService) {}
 

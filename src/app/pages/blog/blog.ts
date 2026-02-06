@@ -18,7 +18,7 @@ export class BlogComponent implements OnInit {
 
   /* ====== DATA ====== */
   blogs: any[] = [];
-  baseUrl = `${environment.Image_URL}`;
+
 
   /* ====== READ BLOG MODAL ====== */
   selectedBlog: any = null;
