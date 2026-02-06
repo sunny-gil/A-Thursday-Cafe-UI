@@ -35,7 +35,11 @@ export class popularComponent implements OnInit, AfterViewInit {
         if (res.success && Array.isArray(res.data)) {
           this.popularList = res.data.map((item: any) => ({
             ...item,
-            image: item.image || 'assets/img/default.png'
+            image: item.image
+
+              ? item.image
+
+              : 'assets/img/default.png'
           }));
 
           // 🔥 DATA AANE KE BAAD SWIPER INIT

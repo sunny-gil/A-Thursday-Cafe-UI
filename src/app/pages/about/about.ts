@@ -17,7 +17,9 @@ interface AboutItem {
 })
 export class aboutComponent implements OnInit {
 
-  aboutData: AboutItem | null = null;
+  aboutData!: AboutItem;
+
+  // ✅ ADD THESE TWO LINES
   isLoading = true;
   errorMessage = '';
 
@@ -28,10 +30,8 @@ export class aboutComponent implements OnInit {
       next: (res) => {
         if (res.success && res.data.length > 0) {
           this.aboutData = res.data[0];
-        } else {
-          this.errorMessage = 'No about data found';
         }
-        this.isLoading = false;
+        this.isLoading = false; // ✅ stop loader
       },
       error: () => {
         this.errorMessage = 'Failed to load about section';

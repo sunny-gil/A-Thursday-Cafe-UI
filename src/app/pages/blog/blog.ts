@@ -22,6 +22,8 @@ export class BlogComponent
   @Input() limit: number | null = null;
 
   blogs: any[] = [];
+
+  /* ====== READ BLOG MODAL ====== */
   selectedBlog: any = null;
 
   showAddBlogModal = false;

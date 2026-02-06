@@ -12,7 +12,9 @@ import { environment } from '../../../environments/environment';
 })
 export class BannerComponent implements OnInit, OnDestroy {
 
-  banners: any[] = [];
+
+   banners: any[] = [];
+
   currentIndex = 0;
   intervalId: any;
 

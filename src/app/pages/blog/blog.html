@@ -19,7 +19,9 @@
   <div class="blog-grid">
     <div class="blog-card" *ngFor="let blog of blogs">
       <div class="blog-image">
+
         <img [src]="'/assets/img/' + blog.image" />
+
       </div>
 
       <div class="blog-content">
@@ -97,8 +99,20 @@
       [src]="'/assets/img/' + selectedBlog.image"
     />
 
-    <p>{{ selectedBlog.content }}</p>
 
-    <button class="close-btn" (click)="closeReadBlog()">Close</button>
+    <img class="modal-image" [src]="'/assets/img/' + selectedBlog.image" />
+
+
+    <p class="modal-content">
+      {{ selectedBlog.content }}
+    </p>
+
+    <div class="modal-footer">
+      <span class="modal-author">
+        By <strong>{{ selectedBlog.author }}</strong>
+      </span>
+      <br /><br />
+      <button class="close-btn" (click)="closeReadBlog()">Close</button>
+    </div>
   </div>
 </div>
