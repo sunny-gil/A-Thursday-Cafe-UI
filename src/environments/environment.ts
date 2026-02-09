@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
-  API_BASE_URL: '/api'
+  API_BASE_URL: 'http://localhost:5000/api',
+  img_url:'http://localhost:5000'
 };
 

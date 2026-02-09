@@ -1,8 +1,7 @@
 <section class="popular section" id="popular">
   <div class="popular__container container">
-
     <h2 class="section__title">
-      POPULAR <br />
+      SIGNATURE <br />
       CREATIONS
     </h2>
 
@@ -17,12 +16,8 @@
     </p>
 
     <!-- 🔥 SWIPER -->
-    <div
-      class="popular__swiper swiper"
-      *ngIf="!isLoading && popularList.length"
-    >
+    <div class="popular__swiper swiper" *ngIf="!isLoading && popularList.length">
       <div class="swiper-wrapper">
-
         <article
           class="popular__card swiper-slide"
           *ngFor="let item of popularList; let i = index"
@@ -31,11 +26,7 @@
           <div class="popular__images">
             <div class="popular__shape"></div>
 
-            <img
-              [src]="item.image"
-              class="popular__coffee"
-              alt="{{ item.name }}"
-            />
+            <img [src]="item.image" class="popular__coffee" alt="{{ item.name }}" />
           </div>
 
           <div class="popular__data">
@@ -46,9 +37,7 @@
             </p>
           </div>
         </article>
-
       </div>
     </div>
-
   </div>
 </section>

@@ -33,11 +33,7 @@
               "src/assets/css/styles.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
             ],
-            "scripts": [
-              "src/assets/js/scrollreveal.min.js",
-              "src/assets/js/swiper-bundle.min.js"
-             
-            ]
+            "scripts": ["src/assets/js/scrollreveal.min.js", "src/assets/js/swiper-bundle.min.js"]
           },
           "configurations": {
             "production": {
@@ -65,6 +61,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "configurations": {
             "production": {
               "buildTarget": "a-thursday-frontend:build:production"
