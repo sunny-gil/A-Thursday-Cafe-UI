@@ -19,19 +19,7 @@
 }
 
 /* =====================================================
-   CONTAINER
-===================================================== */
-/* .popular__container {
-  max-width: 1200px;
-  margin: auto;
-  background: #f8eac4;
-  padding: 3rem 2rem;
-  border-radius: 24px;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
-} */
-
-/* =====================================================
-   ROW
+   SWIPER ROW
 ===================================================== */
 .popular__swiper {
   overflow-x: auto;
@@ -44,21 +32,22 @@
 }
 
 /* =====================================================
-   CARD (HEIGHT FIXED)
+   CARD – SAME AS PRODUCTS
 ===================================================== */
 .popular__card {
   width: 260px;
-  height: 420px;                /* 🔥 FIXED HEIGHT */
-  background: #fff7e1;
-  border-radius: 22px;
-  padding: 1.6rem 1.2rem 2rem;
-  text-align: center;
+  height: 350px;
+  background: #fffdf6;
+  border-radius: 14px;
+  padding: 1.2rem 1.2rem 1.6rem;
 
-  display: flex;               /* 🔥 vertical alignment */
+  display: flex;
   flex-direction: column;
   justify-content: space-between;
 
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  position: relative;
+
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
   transition: all 0.45s ease;
 
   opacity: 0;
@@ -68,62 +57,90 @@
 
 .popular__card:hover {
   transform: translateY(-16px) scale(1.05);
-  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
 }
 
 /* =====================================================
-   IMAGE AREA
+   IMAGE – EXACT PRODUCTS STYLE
 ===================================================== */
 .popular__images {
-  position: relative;
-  width: 180px;
-  height: 180px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  width: 100%;
+  height: 240px;
+  /* 🔥 same as products */
+  margin-bottom: 1rem;
+  position: relative !important;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .popular__shape {
-  width: 160px;
-  height: 160px;
-  background: radial-gradient(circle, #ffffff, #efd9a6);
-  border-radius: 50%;
-  position: absolute;
+  display: none;
+  /* 🔥 remove circle bg */
 }
 
 .popular__coffee {
-  width: 130px;
-  z-index: 2;
-  animation: floatCoffee 3s ease-in-out infinite;
+  position: absolute;
+  /* 🔥 required */
+  top: 50%;
+  left: 50%;
+  width: 110%;
+  /* 🔥 thoda bada */
+  height: 110%;
+  /* 🔥 thoda bada */
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  transition: transform 0.7s ease;
+}
+
+.popular__card:hover .popular__coffee {
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 /* =====================================================
-   TEXT AREA
+   TEXT AREA – PRODUCTS FEEL
 ===================================================== */
 .popular__name {
-  font-size: 1.35rem;
+   font-size: 1.35rem;
+  font-weight: 700;
   color: #7b2f00;
-  margin-top: 1rem;
+  margin-bottom: 0.25rem;
   font-family: "Playfair Display", serif;
 }
 
 .popular__description {
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   color: #4a240a;
-  line-height: 1.6;
-  margin: 0.8rem 0 1.2rem;
+  line-height: 1.5;
+  margin: 0.35rem 0 0.8rem;
 
-  /* 🔥 text limit */
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  display: box;                 /* fallback */
+
   -webkit-box-orient: vertical;
+  box-orient: vertical;
+
+  -webkit-line-clamp: 2;        /* Safari / Chrome */
+  line-clamp: 2;                /* ✅ standard property */
+
   overflow: hidden;
+
+  transition: all 0.35s ease;
+}
+
+
+.popular__card:hover .popular__description {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;            /* ✅ standard */
+  overflow: visible;
+
+  font-size: 0.9rem;
 }
 
 /* =====================================================
-   BUTTON
+   BUTTON (UNCHANGED)
 ===================================================== */
 .button {
   align-self: center;
@@ -142,25 +159,17 @@
 }
 
 /* =====================================================
-   ANIMATIONS
+   ANIMATIONS (UNCHANGED)
 ===================================================== */
 @keyframes fadeUp {
   from {
     opacity: 0;
     transform: translateY(40px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes floatCoffee {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
   }
 }
 
@@ -189,35 +198,32 @@
 }
 
 /* =====================================================
-   MOBILE (≤480px)
+   MOBILE
 ===================================================== */
 @media (max-width: 480px) {
-  .popular__container {
-    padding: 2rem 1rem;
+    .popular__name {
+    font-size: 1.25rem;
   }
 
+  .popular__description {
+    font-size: 0.8rem;
+  }
+
+  .popular__card:hover .popular__description {
+    font-size: 0.85rem;
+  }
   .popular__card {
     width: 220px;
-    height: 390px;            /* 🔥 mobile fixed height */
+    height: 380px;
   }
 
   .popular__images {
-    width: 150px;
-    height: 150px;
-  }
-
-  .popular__shape {
-    width: 130px;
-    height: 130px;
-  }
-
-  .popular__coffee {
-    width: 110px;
+    height: 190px;
   }
 }
 
 /* =====================================================
-   TABLET (≤900px)
+   TABLET
 ===================================================== */
 @media (max-width: 900px) {
   .swiper-wrapper {
@@ -226,7 +232,7 @@
 }
 
 /* =====================================================
-   DESKTOP (≥1024px)
+   DESKTOP
 ===================================================== */
 @media (min-width: 1024px) {
   .swiper-wrapper {

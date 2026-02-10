@@ -1,37 +1,45 @@
-<section class="products section">
+<section class="products">
 
-  <!-- TITLE -->
-  <h2 class="section__title cafe-title">
-    Our <br />
-    Products
-  </h2>
+  <h2 class="products__title">Products</h2>
 
-  <div class="products__container container">
+  <div class="products__container">
 
-    <article
-      class="products__card cafe-card"
-      *ngFor="let product of products; let i = index"
-      [style.animationDelay]="i * 0.15 + 's'"
-    >
-      <div class="products__images">
-        <div class="products__shape"></div>
+    <div class="products__grid">
 
-        <img
-          [src]="product.image"
-          class="products__coffee cafe-float"
-          alt="{{ product.name }}"
-        />
-      </div>
+      <article
+        class="product-card"
+        *ngFor="let product of displayProducts; let i = index"
+        [style.animationDelay]="i * 0.05 + 's'"
+      >
 
-      <div class="products__data">
-        <h3 class="products__name">{{ product.name }}</h3>
-        <span class="products__price">₹ {{ product.price }}</span>
+        <div class="product-image">
+          <img [src]="product.image" alt="{{ product.name }}">
+        </div>
 
-        <button class="products__button cafe-button">
-          <i class="ri-shopping-bag-3-fill"></i>
-        </button>
-      </div>
-    </article>
+        <div class="product-content">
+          <h3>{{ product.name }}</h3>
 
-  </div>
+          <p class="desc">{{ product.description }}</p>
+
+          <div class="product-footer">
+            <span class="price">₹ {{ product.price }}</span>
+            <button class="cart-btn">
+              <i class="ri-shopping-bag-3-fill"></i>
+            </button>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+    <!-- ✅ HOME ONLY -->
+    <div class="view-all-wrapper" *ngIf="limit">
+      <button class="view-all-btn" routerLink="/products">
+        View All Products
+      </button>
+    </div>
+
+  </div> 
+
 </section>

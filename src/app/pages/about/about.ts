@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { AboutService } from '../../service/about.service';
+import { take, finalize } from 'rxjs';
 
 interface AboutItem {
   title: string;
@@ -19,24 +20,34 @@ export class aboutComponent implements OnInit {
 
   aboutData!: AboutItem;
 
-  // ✅ ADD THESE TWO LINES
+  // OLD variables – unchanged
   isLoading = true;
   errorMessage = '';
 
   constructor(private aboutService: AboutService) {}
 
   ngOnInit(): void {
-    this.aboutService.getAbout().subscribe({
-      next: (res) => {
-        if (res.success && res.data.length > 0) {
-          this.aboutData = res.data[0];
+    // OLD behaviour – same
+    this.isLoading = true;
+
+    this.aboutService.getAbout()
+      .pipe(
+        take(1), // ✅ single subscription (safe)
+        finalize(() => {
+          // ✅ loader closes immediately after API response
+          this.isLoading = false;
+        })
+      )
+      .subscribe({
+        next: (res) => {
+          // OLD response logic – unchanged
+          if (res && res.success && res.data && res.data.length > 0) {
+            this.aboutData = res.data[0];
+          }
+        },
+        error: () => {
+          this.errorMessage = 'Failed to load about section';
         }
-        this.isLoading = false; // ✅ stop loader
-      },
-      error: () => {
-        this.errorMessage = 'Failed to load about section';
-        this.isLoading = false;
-      }
-    });
+      });
   }
 }
