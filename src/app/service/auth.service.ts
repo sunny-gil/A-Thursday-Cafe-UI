@@ -22,14 +22,17 @@ export class AuthService {
   loginWithEmail(data: any): Observable<any> {
     return this.http.post(`${this.API_URL}/login`, data);
   }
+   verifyOtp(data: any): Observable<any> {
+    return this.http.post(`${this.API_URL}/verify-otp`, data);
+  }
 
   // SEND OTP
   sendOtp(mobile: string): Observable<any> {
     return this.http.post(`${this.API_URL}/send-otp`, { mobile });
   }
 
-  // VERIFY OTP
-  verifyOtp(data: any): Observable<any> {
-    return this.http.post(`${this.API_URL}/verify-otp`, data);
-  }
+  // // VERIFY OTP
+  // verifyOtp(data: any): Observable<any> {
+  //   return this.http.post(`${this.API_URL}/verify-otp`, data);
+  // }
 }

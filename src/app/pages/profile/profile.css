@@ -1,59 +1,91 @@
-/* ================= PAGE ================= */
-
 .page {
   padding: 20px;
   background: #8b3e12;
   min-height: 100vh;
   margin-top: 12vh;
-  overflow: hidden;
+  box-sizing: border-box;
 }
 
+/* ================= GREETING ================= */
+
+.greeting-card {
+  background: linear-gradient(135deg, #f6c453, #e7a931);
+  padding: 25px 30px;
+  border-radius: 25px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #4a2a0a;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.greeting-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.greeting-card p {
+  margin: 6px 0 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.greet-badge {
+  background: rgba(0,0,0,0.15);
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* ================= LEVEL CARD ================= */
 /* ================= LEVEL CARD ================= */
 
 .level-card {
   background: #f6c453;
   border-radius: 40px;
-  padding: 30px;
+  padding: 35px 20px;
+  margin-bottom: 30px;
+
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
 
-  /* slow reveal */
-  opacity: 0;
-  transform: translateY(-30px);
-  animation: cafeLevelReveal 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  gap: clamp(20px, 6vw, 80px); /* responsive gap */
 }
 
-@keyframes cafeLevelReveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* Individual level */
 .level {
   text-align: center;
   opacity: 0.4;
-  transform: scale(0.9);
-  transition: all 0.8s ease;
+  transition: 0.3s ease;
+  min-width: 90px;
 }
 
 .level img {
-  width: 36px;
+  width: clamp(28px, 3vw, 40px);
+  display: block;
+  margin: 0 auto 8px auto;
 }
 
-/* ACTIVE LEVEL – warm focus */
+.level span {
+  display: block;
+  font-size: clamp(14px, 1.5vw, 18px);
+}
+
 .level.active {
   opacity: 1;
-  transform: scale(1.2);
-  font-weight: bold;
+  transform: scale(1.12);
+  font-weight: 600;
 }
 
-/* PROGRESS LINE */
+/* Connector line */
 .line {
-  width: 60px;
+  width: clamp(40px, 8vw, 80px);
   height: 4px;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0,0,0,0.25);
   border-radius: 10px;
 }
 
@@ -67,31 +99,21 @@
   display: flex;
   gap: 15px;
   margin: 30px 0;
+  flex-wrap: wrap;
 }
 
 .box {
   flex: 1;
+  min-width: 200px;
   background: #fff;
-  padding: 18px;
-  border-radius: 14px;
+  padding: 20px;
+  border-radius: 16px;
   text-align: center;
-
-  /* slow card reveal */
-  opacity: 0;
-  transform: translateY(40px);
-  animation: cafeCardSlow 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: 0.3s ease;
 }
 
-/* stagger effect */
-.box:nth-child(1) { animation-delay: 0.4s; }
-.box:nth-child(2) { animation-delay: 0.6s; }
-.box:nth-child(3) { animation-delay: 0.8s; }
-
-@keyframes cafeCardSlow {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.box:hover {
+  transform: translateY(-5px);
 }
 
 .box.dark {
@@ -105,28 +127,15 @@
   background: #fff;
   border-radius: 18px;
   padding: 20px;
-
-  /* slow fade in */
-  opacity: 0;
-  transform: translateY(30px);
-  animation: cafeOrdersReveal 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: 1s;
-}
-
-@keyframes cafeOrdersReveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .orders-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-
-/* FILTER BUTTONS */
 
 .filters button {
   margin-left: 8px;
@@ -135,12 +144,16 @@
   border: none;
   background: #eee;
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: 0.3s;
 }
 
 .filters button.active {
   background: #f6c453;
   font-weight: bold;
+}
+
+.filters button:hover {
+  background: #f6c453;
 }
 
 /* ================= ORDER ITEM ================= */
@@ -151,35 +164,15 @@
   margin-top: 18px;
   border-bottom: 1px solid #eee;
   padding-bottom: 12px;
-
-  /* smooth list entry */
-  opacity: 0;
-  transform: translateY(20px);
-  animation: cafeOrderItem 1.4s ease forwards;
-}
-
-/* stagger for order list */
-.order:nth-child(2) { animation-delay: 0.2s; }
-.order:nth-child(3) { animation-delay: 0.4s; }
-.order:nth-child(4) { animation-delay: 0.6s; }
-
-@keyframes cafeOrderItem {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  flex-wrap: wrap;
 }
 
 .order img {
   width: 52px;
   height: 52px;
   border-radius: 10px;
-
-  /* subtle float */
-  animation: coffeeFloatSlow 7s ease-in-out infinite;
+  object-fit: cover;
 }
-
-/* ================= TEXT ================= */
 
 .info h4 {
   margin: 0;
@@ -189,31 +182,85 @@
   margin-top: 4px;
 }
 
-.plus {
-  color: green;
-  margin-right: 10px;
+.plus { color: green; }
+.minus { color: red; }
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
 }
 
-.minus {
-  color: red;
+.empty-state img {
+  width: 90px;
+  margin-bottom: 20px;
 }
 
-/* ================= FLOAT (CAFÉ FEEL) ================= */
-
-@keyframes coffeeFloatSlow {
-  0%   { transform: translateY(0); }
-  50%  { transform: translateY(-6px); }
-  100% { transform: translateY(0); }
+.empty-state button {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: none;
+  background: #f6c453;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-/* ================= MOBILE ================= */
+.empty-state button:hover {
+  background: #e2b23f;
+  transform: scale(1.05);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+
+  .level-card {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .line {
+    display: none;
+  }
+
+}
 
 @media (max-width: 768px) {
+
+  .greeting-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .summary {
     flex-direction: column;
   }
 
-  .line {
-    width: 30px;
+  .orders-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
+
+  .filters button {
+    margin: 5px 5px 0 0;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .greeting-card h2 {
+    font-size: 18px;
+  }
+
+  .box {
+    padding: 15px;
+  }
+
+  .order {
+    flex-direction: column;
+  }
+
 }

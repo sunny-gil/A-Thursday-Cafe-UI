@@ -1,26 +1,38 @@
 <div class="page">
 
+  <!-- GREETING -->
+  <div class="greeting-card">
+    <div>
+      <h2>{{ greeting }}, {{ userName }} 
+
+      </h2>
+      <!-- <p>Welcome back to your premium coffee journey.</p> -->
+    </div>
+
+    <div class="greet-badge">
+      {{ currentLevel | titlecase }} Member
+    </div>
+  </div>
+
   <!-- LEVEL CARD -->
   <div class="level-card">
 
     <div class="level" [class.active]="currentLevel === 'silver'">
-      <img src="assets/img/red-been.png">
+      <img class="beens_img" src="assets/img/red-been.png">
       <span>Silver</span>
     </div>
 
-    <div class="line"
-      [class.active-line]="currentLevel !== 'silver'"></div>
+    <div class="line" [class.active-line]="currentLevel !== 'silver'"></div>
 
     <div class="level" [class.active]="currentLevel === 'gold'">
-      <img src="assets/img/golden-been.png">
+      <img class="beens_img"src="assets/img/golden-been.png">
       <span>Gold</span>
     </div>
 
-    <div class="line"
-      [class.active-line]="currentLevel === 'platinum'"></div>
+    <div class="line" [class.active-line]="currentLevel === 'platinum'"></div>
 
     <div class="level" [class.active]="currentLevel === 'platinum'">
-      <img src="assets/img/platinum-been.png">
+      <img class="beens_img" src="assets/img/platinum-been.png">
       <span>Platinum</span>
     </div>
 
@@ -46,6 +58,7 @@
 
   <!-- ORDER HISTORY -->
   <div class="orders">
+
     <div class="orders-header">
       <h3>Order History</h3>
 
@@ -56,19 +69,35 @@
       </div>
     </div>
 
-    <div class="order" *ngFor="let o of orders">
-      <img [src]="o.image">
+    <ng-container *ngIf="orders.length > 0; else noOrders">
 
-      <div class="info">
-        <h4>{{ o.name }}</h4>
-        <p>{{ o.date }}</p>
+      <div class="order" *ngFor="let o of orders">
+        <img [src]="o.image">
 
-        <div class="beans">
-          <span class="plus">+{{ o.plus }} Beans</span>
-          <span class="minus" *ngIf="o.minus">-{{ o.minus }} Beans</span>
+        <div class="info">
+          <h4>{{ o.name }}</h4>
+          <p>{{ o.date }}</p>
+
+          <div class="beans">
+            <span class="plus">+{{ o.plus }} Beans</span>
+            <span class="minus" *ngIf="o.minus > 0">
+              -{{ o.minus }} Beans
+            </span>
+          </div>
         </div>
       </div>
-    </div>
+
+    </ng-container>
+
+    <ng-template #noOrders>
+      <div class="empty-state">
+        <!-- <img src="assets/img/coffee-cup.png"> -->
+        <h3>No Orders Yet ☕</h3>
+        <p>Discover our handcrafted coffee and start earning rewards.</p>
+        <button (click)="goToMenu()">Explore Products</button>
+      </div>
+    </ng-template>
+
   </div>
 
 </div>

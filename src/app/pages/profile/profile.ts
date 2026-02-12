@@ -1,52 +1,103 @@
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ProfileService } from '../../service/profile.service';
 
 @Component({
   selector: 'app-profile',
+  standalone: true,
   imports: [CommonModule, HttpClientModule],
   templateUrl: './profile.html',
   styleUrls: ['./profile.css'],
 })
-export class profileComponent {
-  
-  constructor(private router: Router) {
+export class profileComponent implements OnInit {
+
+  constructor(
+    private router: Router,
+    private profileService: ProfileService
+  ) {
     if (!localStorage.getItem('token')) {
       this.router.navigate(['/login']);
     }
   }
 
-  // change this to test UI
-  currentLevel: 'silver' | 'gold' | 'platinum' = 'gold';
+  userName: string = '';
+  greeting: string = '';
+
+  currentLevel: 'silver' | 'gold' | 'platinum' = 'silver';
 
   filter: 'day' | 'week' | 'month' = 'day';
 
   beans = {
-    collected: 1240,
-    redeemed: 340,
-    available: 900,
+    collected: 0,
+    redeemed: 0,
+    available: 0,
   };
 
-  orders = [
-    {
-      name: 'Cappuccino',
-      date: 'Today 10:30 AM',
-      image: 'assets/img/order1.png',
-      plus: 20,
-      minus: 0,
-    },
-    {
-      name: 'Cold Coffee',
-      date: 'Yesterday 6:20 PM',
-      image: 'assets/img/order2.png',
-      plus: 15,
-      minus: 10,
-    },
-  ];
+  orders: any[] = [];
+
+  ngOnInit(): void {
+    this.setGreeting();
+    this.loadProfile();
+    this.loadOrders();
+  }
+
+  /* ================= GREETING ================= */
+  setGreeting() {
+    const hour = new Date().getHours();
+
+    if (hour < 12) {
+      this.greeting = 'Good Morning';
+    } else if (hour < 18) {
+      this.greeting = 'Good Afternoon';
+    } else {
+      this.greeting = 'Good Evening';
+    }
+  }
+
+  /* ================= LOAD PROFILE ================= */
+  loadProfile() {
+    this.profileService.getProfile().subscribe({
+      next: (res) => {
+        const data = res.data;
+
+        this.userName = data.name;
+        this.currentLevel = data.level;
+        this.beans = data.beans;
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
+
+  /* ================= LOAD ORDERS ================= */
+  loadOrders() {
+    this.profileService.getOrders(this.filter).subscribe({
+      next: (res) => {
+        this.orders = res.data.map((o: any) => ({
+          name: o.name,
+          date: new Date(o.date).toLocaleString(),
+          image: o.image
+            ? `http://localhost:3000/uploads/${o.image}`
+            : 'assets/img/order1.png',
+          plus: o.plus,
+          minus: o.minus
+        }));
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
 
   setFilter(type: 'day' | 'week' | 'month') {
     this.filter = type;
-    // later → call API here
+    this.loadOrders();
+  }
+
+  goToMenu() {
+    this.router.navigate(['/products']);
   }
 }

@@ -1,38 +1,123 @@
 <div class="page">
-  <div class="card animate">
-    <div class="icon">📝</div>
-    <h2>Create Account</h2>
+  <div class="card">
+    <p class="subtitle">Join A Thursday family</p>
 
-    <form [formGroup]="registerForm">
-      <label>Name</label>
-      <input type="text" formControlName="username" placeholder="Full name" />
+    <!-- FORM -->
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
 
-      <label>Email</label>
-      <input type="email" formControlName="email" placeholder="Email" />
+      <!-- Full Name -->
+      <div class="input-group">
+        <input type="text" formControlName="username" required />
+        <label>Full Name <span class="required">*</span></label>
 
-      <label>Mobile</label>
-      <input type="text" formControlName="mobile" placeholder="Mobile number" />
+        <div class="error-box">
+          <small *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
+            Full Name is required
+          </small>
+        </div>
+      </div>
 
-      <label>Password</label>
-      <input type="password" formControlName="password" placeholder="Password" />
-      <!-- ✅ Confirm Password -->
-      <label>Confirm Password</label>
-      <input type="password" formControlName="confirmPassword" placeholder="Confirm password" />
+      <!-- Email -->
+      <div class="input-group">
+        <input type="email" formControlName="email" required />
+        <label>Email Address <span class="required">*</span></label>
 
-      <!-- ❌ Error message -->
-      <small
-        *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.touched"
-        style="color: red"
-      >
-        Password and Confirm Password do not match
-      </small>
+        <div class="error-box">
+          <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']">
+            Email is required
+          </small>
+          <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['email']">
+            Enter valid email
+          </small>
+        </div>
+      </div>
 
-      <button (click)="register()">Register</button>
+      <!-- Mobile -->
+      <div class="input-group">
+        <input type="text" formControlName="mobile" maxlength="10" required />
+        <label>Mobile Number <span class="required">*</span></label>
+
+        <div class="error-box">
+          <small *ngIf="registerForm.get('mobile')?.touched && registerForm.get('mobile')?.errors?.['required']">
+            Mobile is required
+          </small>
+          <small *ngIf="registerForm.get('mobile')?.touched && registerForm.get('mobile')?.errors?.['pattern']">
+            Must be 10 digits
+          </small>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group password-group">
+        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" required />
+        <label>Password</label>
+        <span class="eye-icon" (click)="togglePassword()">
+          {{ showPassword ? '🙈' : '👁' }}
+        </span>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="input-group password-group">
+        <input [type]="showConfirmPassword ? 'text' : 'password'"
+               formControlName="confirmPassword"
+               required />
+        <label>Confirm Password</label>
+        <span class="eye-icon" (click)="toggleConfirmPassword()">
+          {{ showConfirmPassword ? '🙈' : '👁' }}
+        </span>
+      </div>
+
+      <!-- Password Mismatch -->
+      <div class="error-box">
+        <small *ngIf="registerForm.errors?.['passwordMismatch'] &&
+                      registerForm.get('confirmPassword')?.touched">
+          Passwords do not match
+        </small>
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+     <button class="coffee-btn"
+        type="submit"
+        [disabled]="isSubmitting">
+  {{ isSubmitting ? 'Please wait...' : 'Join Now' }}
+</button>
+
     </form>
 
     <p class="bottom-text">
-      Already have an account?
+      Already a member?
       <span (click)="goLogin()">Login</span>
     </p>
+  </div>
+</div>
+
+
+<!-- ================= OTP MODAL ================= -->
+<div class="modal" *ngIf="showOtpModal">
+  <div class="modal-card">
+    <h2>Verify OTP</h2>
+    <p>Enter the 6-digit OTP sent to your email</p>
+
+    <input type="text"
+           [(ngModel)]="otpValue"
+           maxlength="6"
+           placeholder="Enter OTP" />
+
+    <button class="coffee-btn" (click)="verifyOtp()">
+      Verify OTP
+    </button>
+  </div>
+</div>
+
+
+<!-- ================= SUCCESS MODAL ================= -->
+<div class="modal" *ngIf="showSuccessModal">
+  <div class="modal-card">
+    <h2>Registration Completed 🎉</h2>
+    <p>You earned <strong>100 Beens!</strong></p>
+
+    <button class="coffee-btn" (click)="goLogin()">
+      Go to Login
+    </button>
   </div>
 </div>
