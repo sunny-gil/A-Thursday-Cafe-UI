@@ -44,17 +44,38 @@ export class LoginComponent {
   }
 
   // EMAIL LOGIN
-  emailLogin() {
-    if (this.emailForm.invalid) return;
+  // emailLogin() {
+  //   if (this.emailForm.invalid) return;
 
-    this.auth.loginWithEmail(this.emailForm.value).subscribe({
-      next: (res: any) => {
-        localStorage.setItem('token', res.token);
-        this.router.navigate(['/profile']);
-      },
-      error: (err) => alert(err.error.message),
-    });
-  }
+  //   this.auth.loginWithEmail(this.emailForm.value).subscribe({
+  //     next: (res: any) => {
+
+  //       localStorage.setItem('token', res.token);
+  //       this.router.navigate(['/profile']);
+  //     },
+  //     error: (err) => alert(err.error.message),
+  //   });
+  // }
+
+  emailLogin() {
+  if (this.emailForm.invalid) return;
+
+  this.auth.loginWithEmail(this.emailForm.value).subscribe({
+    next: (res: any) => {
+console.log("Login Response:", res);
+      // ✅ 1️⃣ TOKEN STORE
+      localStorage.setItem('token', res.token);
+
+      // ✅ 2️⃣ USER STORE (YAHI ADD KARNA THA)
+      localStorage.setItem('user', JSON.stringify(res.user));
+
+      // ✅ 3️⃣ REDIRECT
+      this.router.navigate(['/profile']);
+    },
+    error: (err) => alert(err.error.message),
+  });
+}
+
 
   // SEND OTP
   sendOtp() {

@@ -1,32 +1,174 @@
-/* .nav__menu {
-  top: -120%;
-  transition: top 0.4s;
+/* =====================================================
+   ☕ PREMIUM HEADER + NAVIGATION STYLE
+===================================================== */
+
+/* ===== NAV BASE LAYOUT ===== */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
 }
 
-.show-menu {
-  top: 0;
-} */
-.logo {
-   max-width: 200rem !important;
-   height: 100rem !important;
+/* ===== LOGO ===== */
 
+.nav__logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  max-width: 160px;
+  height: auto;
+}
+
+/* ===== NAV LINKS ===== */
+
+.nav__list {
+  display: flex;
+  gap: 28px;
+  list-style: none;
 }
 
 .nav__link {
-  pointer-events: auto;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+  cursor: pointer;
 }
 
+.nav__link:hover {
+  color: #ffd8a8;
+}
+
+/* ===== RIGHT SIDE ACTIONS ===== */
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== CART ICON ===== */
+
+.nav__cart {
+  position: relative;
+  font-size: 22px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.3s ease;
+}
+
+.nav__cart:hover {
+  transform: scale(1.15);
+}
+
+.nav__cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #ff6b6b;
+  color: white;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+/* ===== PROFILE AVATAR ===== */
+
+.nav__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b4513, #a0522d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.nav__avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+/* ===== TOGGLE BUTTON ===== */
+
+.nav__toggle {
+  display: none;
+  font-size: 26px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ===== MOBILE MENU (SLIDE PANEL) ===== */
+
 .nav__menu {
-   pointer-events: auto;
   position: fixed;
   top: 0;
   right: -100%;
-  width: 50%;
+  width: 60%;
   height: 100%;
-  background-color: #fff;
-  transition: 0.3s;
+  background-color: #2a1407;
+  padding: 80px 30px;
+  transition: 0.4s ease;
+  z-index: 999;
 }
 
 .show-menu {
   right: 0;
+}
+
+.nav__menu .nav__list {
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== CLOSE ICON ===== */
+
+.nav__close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* =====================================================
+   📱 RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 992px) {
+
+  .nav__list {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: block;
+  }
+
+  .nav__actions {
+    gap: 14px;
+  }
+
+  .nav__avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+  }
+
+  .nav__cart {
+    font-size: 20px;
+  }
 }

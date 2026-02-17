@@ -9,10 +9,9 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './source.html',
-  styleUrls: ['./source.css']
+  styleUrls: ['./source.css'],
 })
 export class SourceComponent implements OnInit {
-
   products: any[] = [];
   selectedIndex: number | null = null;
   quantities: number[] = [];
@@ -20,11 +19,15 @@ export class SourceComponent implements OnInit {
   constructor(
     private saucerService: SaucerService,
     private cartService: CartService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit() {
-    this.saucerService.getSaucerItems().subscribe(res => {
+    this.loadProducts();
+  }
+
+  loadProducts() {
+    this.saucerService.getSaucerItems().subscribe((res) => {
       this.products = res.data || [];
       this.quantities = this.products.map(() => 1);
     });
@@ -47,18 +50,26 @@ export class SourceComponent implements OnInit {
   addToCart(item: any, index: number, event: Event) {
     event.stopPropagation();
 
-    const quantity = this.quantities[index];
+    const token = localStorage.getItem('token');
+    alert(token);
 
-    const formData = new FormData();
-    formData.append('itemId', item.id);
-    formData.append('name', item.name);
-    formData.append('price', item.price);
-    formData.append('quantity', quantity.toString());
-    formData.append('image', item.image);
+    if (!token) {
+      alert('Please login first');
+      this.router.navigate(['/login']);
+      return;
+    }
 
-    this.cartService.addToCart(formData).subscribe({
-      next: () => this.router.navigate(['/cart']),
-      error: err => console.error(err)
+    const cartData = {
+      saucerId: item.id, // ✅ IMPORTANT CHANGE
+      quantity: this.quantities[index],
+    };
+
+    this.cartService.addToCart(cartData).subscribe({
+      next: () => {
+        alert('Item added successfully');
+        this.selectedIndex = null;
+      },
+      error: (err) => console.error(err),
     });
   }
 }

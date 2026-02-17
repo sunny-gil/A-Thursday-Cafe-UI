@@ -1,16 +1,15 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 
-/* ✅ CartItem INTERFACE (IMPORTANT) */
 export interface CartItem {
-  id: number;        // cart table id
-  item_id: number;  // saucer/source item id
+  id: number;
+  item_id: number;
   name: string;
   price: number;
   image: string;
   quantity: number;
+  addedAt?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -20,28 +19,78 @@ export class CartService {
 
   constructor(private http: HttpClient) {}
 
-  /* ➕ ADD TO CART */
-addToCart(item: any) {
-  return this.http.post(`${this.API_URL}`, {
-    itemId: item.id,
-    name: item.name,
-    price: item.price,
-    image: item.image
-  });
+  private getAuthHeaders() {
+    const token = localStorage.getItem('token');
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+  }
+
+  // ➕ ADD TO CART
+  addToCart(data: { saucerId: number; quantity: number }) {
+    return this.http.post(
+      `${this.API_URL}`,
+      data,
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  // 📦 GET CART
+  getCart() {
+    return this.http.get<any>(
+      `${this.API_URL}`,
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  // 🔁 UPDATE QUANTITY
+  updateQty(cartId: number, quantity: number) {
+    return this.http.put(
+      `${this.API_URL}/${cartId}`,
+      { quantity },
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+  // ❌ REMOVE ITEM
+  removeItem(cartId: number) {
+    return this.http.delete(
+      `${this.API_URL}/${cartId}`,
+      { headers: this.getAuthHeaders() }
+    );
+  }
+
+
+  // 🔹 CREATE ORDER
+createPaymentOrder(data: { amount: number }) {
+
+  const token = localStorage.getItem('token');
+
+  return this.http.post<any>(
+    `${environment.API_BASE_URL}/payment/create-order`,
+    data,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
 }
 
+// 🔹 VERIFY PAYMENT
+verifyPayment(data: any) {
 
-  /* 📦 GET CART ITEMS */
-  getCart(userId: number): Observable<any> {
-    return this.http.get(`${this.API_URL}/${userId}`);
-  }
+  const token = localStorage.getItem('token');
 
-  /* 🔁 UPDATE QUANTITY */
-  updateQty(cartId: number, quantity: number): Observable<any> {
-    return this.http.put(`${this.API_URL}/${cartId}`, { quantity });
-  }
+  return this.http.post(
+    `${environment.API_BASE_URL}/payment/verify-payment`,
+    data,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    }
+  );
+}
 
-   getCartItems() {
-    return this.http.get<any>(`${this.API_URL}`);
-  }
 }

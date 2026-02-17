@@ -1,17 +1,20 @@
-<header class="header" id="header">
+<header class="header">
   <nav class="nav container">
+
+    <!-- LOGO -->
     <a routerLink="/home" class="nav__logo">
       <img class="logo" src="/assets/img/thursday-logo.png" alt="Logo" />
-      <!-- <img src="assets/img/Dark_Primary_A_Thursday_logo_with_Tagline_4x-100-removebg-preview.png" alt="Logo" /> -->
     </a>
 
     <!-- MENU -->
-    <div class="nav__menu" id="nav-menu" [class.show-menu]="menuOpen">
+    <div class="nav__menu" [class.show-menu]="menuOpen">
+
       <ul class="nav__list">
 
         <li>
           <a routerLink="/home"
              routerLinkActive="active-link"
+             [routerLinkActiveOptions]="{ exact: true }"
              class="nav__link"
              (click)="closeMenu()">HOME</a>
         </li>
@@ -24,8 +27,10 @@
         </li>
 
         <li>
-          <a class="nav__link" (click)="navigate('/about')">ABOUT US</a>
-
+          <a routerLink="/about"
+             routerLinkActive="active-link"
+             class="nav__link"
+             (click)="closeMenu()">ABOUT US</a>
         </li>
 
         <li>
@@ -50,7 +55,13 @@
         </li>
 
         <li>
-          <a class="nav__link" (click)="goToProfile()">PROFILE</a>
+          <a class="nav__link"
+             (click)="goToProfile()">PROFILE</a>
+        </li>
+
+        <li>
+          <a class="nav__link"
+             (click)="goToCart()">CART</a>
         </li>
 
       </ul>

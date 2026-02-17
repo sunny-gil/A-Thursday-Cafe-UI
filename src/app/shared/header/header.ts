@@ -51,4 +51,16 @@ export class HeaderComponent {
       this.navigate('/login');
     }
   }
+
+    goToCart() {
+    const token = localStorage.getItem('token');
+
+    this.closeMenu();
+
+    if (token) {
+      this.navigate('/cart');
+    } else {
+      this.navigate('/login');
+    }
+  }
 }
