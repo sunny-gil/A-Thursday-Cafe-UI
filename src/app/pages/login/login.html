@@ -6,7 +6,7 @@
     <p class="subtitle">Brew your experience again</p>
 
     <!-- EMAIL LOGIN ONLY -->
-    <form [formGroup]="emailForm">
+    <form [formGroup]="emailForm" (ngSubmit)="emailLogin()">
       <div class="input-group">
         <label>Email Address</label>
         <input type="email" placeholder=" " formControlName="email" />
@@ -17,9 +17,7 @@
         <input type="password" placeholder=" " formControlName="password" />
       </div>
 
-      <button class="coffee-btn" (click)="emailLogin()">
-        Login
-      </button>
+      <button type="submit" class="coffee-btn">Login</button>
     </form>
 
     <p class="bottom-text">
