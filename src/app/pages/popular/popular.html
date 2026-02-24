@@ -1,5 +1,5 @@
 <section class="popular section" id="popular">
-  <div class="popular__container container">
+  <div class="popular__container">
     <h2 class="section__title">
       SIGNATURE <br />
       CREATIONS
@@ -16,7 +16,15 @@
     </p>
 
     <!-- 🔥 SWIPER -->
-    <div class="popular__swiper swiper" *ngIf="!isLoading && popularList.length">
+    <div
+      class="popular__swiper"
+      #popularSlider
+      *ngIf="!isLoading && popularList.length"
+      (mousedown)="startDrag($event, popularSlider)"
+      (mouseleave)="stopDrag(popularSlider)"
+      (mouseup)="stopDrag(popularSlider)"
+      (mousemove)="onDrag($event, popularSlider)"
+    >
       <div class="swiper-wrapper">
         <article
           class="popular__card swiper-slide"

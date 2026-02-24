@@ -1,16 +1,11 @@
 import {
   Component,
   OnInit,
-  AfterViewInit,
-  ViewChild,
-  ElementRef
+  ChangeDetectorRef
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PopularService } from '../../service/popular.service';
-import { environment } from '../../../environments/environment';
 import { take, finalize, map } from 'rxjs';
-
-declare var Swiper: any;
 
 @Component({
   selector: 'app-popular',
@@ -19,35 +14,35 @@ declare var Swiper: any;
   templateUrl: './popular.html',
   styleUrls: ['./popular.css']
 })
-export class popularComponent implements OnInit, AfterViewInit {
-
-  @ViewChild('popularSwiper', { static: false })
-  swiperRef!: ElementRef;
+export class popularComponent implements OnInit {
 
   popularList: any[] = [];
   isLoading = true;
   errorMessage = '';
 
-  private swiperInstance: any;
-
   readonly DEFAULT_IMG = 'assets/img/default.png';
 
+  /* 🔥 DRAG VARIABLES */
+  private isDragging = false;
+  private startX = 0;
+  private scrollLeft = 0;
 
-  constructor(private popularService: PopularService) {}
+  constructor(
+    private popularService: PopularService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.loadPopular();
   }
 
-  ngAfterViewInit(): void {}
-
-  /* ================= LOAD (FAST) ================= */
+  /* ================= LOAD ================= */
 
   loadPopular(): void {
     this.isLoading = true;
 
     this.popularService.getPopular().pipe(
-      take(1), // ✅ fast & safe (single call)
+      take(1),
       map(res => {
         if (res?.success && Array.isArray(res.data)) {
           return res.data.map((item: any) => ({
@@ -58,19 +53,18 @@ export class popularComponent implements OnInit, AfterViewInit {
         return [];
       }),
       finalize(() => {
-        this.isLoading = false; // ✅ clean loader stop
+        this.isLoading = false;
       })
     )
     .subscribe({
       next: (data) => {
         this.popularList = data;
 
-        if (data.length) {
-          // ✅ DOM render ke baad swiper init
-          queueMicrotask(() => this.initSwiper());
-        } else {
+        if (!data.length) {
           this.errorMessage = 'No popular items found';
         }
+
+        this.cdr.detectChanges();
       },
       error: () => {
         this.errorMessage = 'Failed to load popular products';
@@ -78,24 +72,27 @@ export class popularComponent implements OnInit, AfterViewInit {
     });
   }
 
-  /* ================= SWIPER ================= */
+  /* ================= DRAG SCROLL ================= */
 
-  initSwiper(): void {
-    if (!this.swiperRef || this.swiperInstance) return;
-
-    this.swiperInstance = new Swiper(this.swiperRef.nativeElement, {
-      slidesPerView: 1,
-      spaceBetween: 20,
-      loop: true,
-      grabCursor: true,
-      autoplay: {
-        delay: 3000,
-        disableOnInteraction: false
-      },
-      breakpoints: {
-        768: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 }
-      }
-    });
+  startDrag(event: MouseEvent, container: HTMLElement) {
+    this.isDragging = true;
+    container.classList.add('dragging');
+    this.startX = event.pageX - container.offsetLeft;
+    this.scrollLeft = container.scrollLeft;
   }
+
+  stopDrag(container: HTMLElement) {
+    this.isDragging = false;
+    container.classList.remove('dragging');
+  }
+
+  onDrag(event: MouseEvent, container: HTMLElement) {
+    if (!this.isDragging) return;
+
+    event.preventDefault();
+    const x = event.pageX - container.offsetLeft;
+    const walk = (x - this.startX) * 1.5;
+    container.scrollLeft = this.scrollLeft - walk;
+  }
+
 }
