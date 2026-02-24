@@ -64,7 +64,7 @@ export class LoginComponent {
     next: (res: any) => {
 console.log("Login Response:", res);
       // ✅ 1️⃣ TOKEN STORE
-      localStorage.setItem('token', res.token);
+     localStorage.setItem('token', res.token || res.data?.token);
 
       // ✅ 2️⃣ USER STORE (YAHI ADD KARNA THA)
       localStorage.setItem('user', JSON.stringify(res.user));

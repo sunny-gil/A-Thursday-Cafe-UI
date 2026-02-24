@@ -12,10 +12,9 @@ import { ProfileService } from '../../service/profile.service';
   styleUrls: ['./profile.css'],
 })
 export class profileComponent implements OnInit {
-
   constructor(
     private router: Router,
-    private profileService: ProfileService
+    private profileService: ProfileService,
   ) {
     if (!localStorage.getItem('token')) {
       this.router.navigate(['/login']);
@@ -40,7 +39,6 @@ export class profileComponent implements OnInit {
   ngOnInit(): void {
     this.setGreeting();
     this.loadProfile();
-    this.loadOrders();
   }
 
   /* ================= GREETING ================= */
@@ -65,10 +63,13 @@ export class profileComponent implements OnInit {
         this.userName = data.name;
         this.currentLevel = data.level;
         this.beans = data.beans;
+
+        // ✅ Orders yahin se set karo
+        this.orders = data.orders || [];
       },
       error: (err) => {
         console.error(err);
-      }
+      },
     });
   }
 
@@ -79,16 +80,14 @@ export class profileComponent implements OnInit {
         this.orders = res.data.map((o: any) => ({
           name: o.name,
           date: new Date(o.date).toLocaleString(),
-          image: o.image
-            ? `http://localhost:3000/uploads/${o.image}`
-            : 'assets/img/order1.png',
+          image: o.image ? `http://localhost:3000/uploads/${o.image}` : 'assets/img/order1.png',
           plus: o.plus,
-          minus: o.minus
+          minus: o.minus,
         }));
       },
       error: (err) => {
         console.error(err);
-      }
+      },
     });
   }
 
