@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { AboutService } from '../../service/about.service';
 import { take, finalize } from 'rxjs';
 
@@ -24,7 +24,7 @@ export class aboutComponent implements OnInit {
   isLoading = true;
   errorMessage = '';
 
-  constructor(private aboutService: AboutService) {}
+  constructor(private aboutService: AboutService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     // OLD behaviour – same
@@ -36,7 +36,9 @@ export class aboutComponent implements OnInit {
         finalize(() => {
           // ✅ loader closes immediately after API response
           this.isLoading = false;
+           this.cdr.detectChanges(); // ✅ loader close hone ke baad trigger
         })
+        
       )
       .subscribe({
         next: (res) => {
@@ -49,5 +51,6 @@ export class aboutComponent implements OnInit {
           this.errorMessage = 'Failed to load about section';
         }
       });
+       this.cdr.detectChanges();
   }
 }

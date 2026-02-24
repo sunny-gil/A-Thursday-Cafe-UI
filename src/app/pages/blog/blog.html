@@ -1,11 +1,10 @@
 <!-- ================= BLOG SECTION ================= -->
 <section class="blog-section cafe-theme">
-  <!-- HEADER -->
+
   <div class="blog-header">
     <h2 class="title">Coffee & Craft</h2>
     <p class="subtitle">An editorial on flavour, ritual, and café culture ☕</p>
 
-    <!-- ADD BLOG (sirf blog page par) -->
     <button
       class="blog-btn"
       *ngIf="!limit"
@@ -15,16 +14,16 @@
     </button>
   </div>
 
-  <!-- BLOG GRID -->
   <div class="blog-grid">
+
     <div class="blog-card" *ngFor="let blog of blogs">
+
       <div class="blog-image">
-
         <img [src]="'/assets/img/' + blog.image" />
-
       </div>
 
       <div class="blog-content">
+
         <span class="date">
           {{ blog.created_at | date: 'mediumDate' }}
         </span>
@@ -42,11 +41,24 @@
         <div class="author">
           By <strong>{{ blog.author }}</strong>
         </div>
+
+        <!-- ❤️ LIKE SECTION -->
+        <div class="blog-actions">
+          <button class="like-btn" (click)="toggleLike(blog)">
+            <span class="heart" [class.liked]="blog.liked">
+              ♥
+            </span>
+            <span class="like-count">
+              {{ blog.likes || 0 }}
+            </span>
+          </button>
+        </div>
+
       </div>
     </div>
+
   </div>
 
-  <!-- VIEW ALL BLOGS (dashboard only) -->
   <div class="view-all-wrapper" *ngIf="limit">
     <button class="view-all-btn" (click)="goToAllBlogs()">
       View All Blogs
@@ -74,7 +86,9 @@
           [(ngModel)]="content"
         ></textarea>
 
-        <div class="char-limit">{{ content.length }} / 3000</div>
+        <div class="char-limit">
+          {{ content.length }} / 3000
+        </div>
       </div>
     </div>
 
@@ -98,10 +112,6 @@
       class="modal-image"
       [src]="'/assets/img/' + selectedBlog.image"
     />
-
-
-    <img class="modal-image" [src]="'/assets/img/' + selectedBlog.image" />
-
 
     <p class="modal-content">
       {{ selectedBlog.content }}

@@ -361,3 +361,46 @@
 }
 
 
+/* ================= LIKE SYSTEM ================= */
+
+.blog-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.like-btn {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+  transition: 0.3s ease;
+}
+
+.heart {
+  font-size: 1.3rem;
+  transition: 0.3s ease;
+  color: #bbb;
+}
+
+/* liked state */
+.heart.liked {
+  color: #e63946;
+  animation: heartPop 0.4s ease;
+}
+
+/* pop animation */
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.like-count {
+  font-size: 0.85rem;
+}

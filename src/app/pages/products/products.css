@@ -1,350 +1,263 @@
 /* =====================================================
-   PRODUCTS SECTION – PAGE BASE
+   PREMIUM WARM COFFEE HOUSE THEME
+   (Old Background Feel – Upgraded)
 ===================================================== */
+
 .products {
   width: 100%;
-  background: linear-gradient(135deg, #8b3a05, #5a2400);
+  background: linear-gradient(
+    135deg,
+    #9a3f07,
+    #7a2e02,
+    #5a2400
+  );
   padding: 4rem 0 5rem;
   margin-top: 3rem;
   overflow-x: hidden;
+  position: relative;
 }
 
-/* =====================================================
-   TITLE
-===================================================== */
+/* Soft warm lighting overlay */
+.products::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255,180,90,0.18), transparent 60%);
+  pointer-events: none;
+}
+
+/* TITLE */
 .products__title {
   text-align: center;
   font-size: 2.8rem;
   font-weight: 800;
-  color: #fff7e1;
-  letter-spacing: 3px;
-  margin-bottom: 3.2rem;
+  color: #fff4dc;
+  letter-spacing: 2px;
+  margin-bottom: 2.5rem;
   font-family: "Playfair Display", serif;
-
-  opacity: 0;
-  transform: translateY(-20px);
-  animation: titleFade 0.8s ease forwards;
 }
 
-@keyframes titleFade {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =====================================================
-   CONTAINER
-===================================================== */
+/* CONTAINER */
 .products__container {
   max-width: 1600px;
   margin: auto;
   padding: 0 2rem;
+  position: relative;
+  z-index: 2;
 }
 
 /* =====================================================
-   GRID – 5 CARDS DESKTOP
+   FILTER
 ===================================================== */
-.products__grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+
+.filter-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.filter-toggle {
+  display: flex;
+  background: rgba(255, 244, 220, 0.2);
+  backdrop-filter: blur(6px);
+  padding: 6px;
+  border-radius: 40px;
+  gap: 6px;
+}
+
+.filter-toggle button {
+  padding: 8px 24px;
+  border-radius: 30px;
+  border: none;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  background: transparent;
+  color: #fff4dc;
+  transition: 0.3s ease;
+}
+
+.filter-toggle button.active {
+  background: #fff4dc;
+  color: #7a2e02;
+  font-weight: 600;
+}
+
+/* =====================================================
+   CATEGORY HEADER
+===================================================== */
+
+.category-header {
+  /* background: #fff4dc; */
+  color: #7a2e02;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  padding: 1.2rem 1.8rem;
+  border-radius: 16px;
+  margin: 2rem 0 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  /* box-shadow: 0 18px 40px rgba(0,0,0,0.35); */
+  transition: 0.3s ease;
+   background: linear-gradient(90deg, #5a2400, #7a2e02);
+  color: #fff4dc;
+  border: 1px solid rgba(212,175,55,0.25);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+}
+
+.category-header:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.45);
+}
+
+/* =====================================================
+   SLIDER
+===================================================== */
+
+.products-slider {
+  display: none;
+  flex-wrap: nowrap;
   gap: 2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1.5rem 0 2rem;
+  scroll-behavior: smooth;
+  cursor: grab;
+}
+
+.products-slider.open {
+  display: flex;
+}
+
+.products-slider::-webkit-scrollbar {
+  display: none;
 }
 
 /* =====================================================
-   PRODUCT CARD
+   PRODUCT CARD – SOFT PREMIUM CREAM
 ===================================================== */
-.product-card {
-  height: 420px;
-  background: #fffdf6;
-  border-radius: 14px;
-  padding: 1.2rem 1.2rem 1.6rem;
 
+.product-card {
+  flex: 0 0 auto;
+  min-width: 280px;
+  max-width: 280px;
+  height: 420px;
+  background: #fdf6eb;
+  border-radius: 22px;
+  padding: 1.3rem;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  transition: 0.4s cubic-bezier(.19,1,.22,1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-
-  position: relative;
-
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
-
-  opacity: 0;
-  transform: translateY(40px);
-  animation: fadeUp 0.8s ease forwards;
 }
 
 .product-card:hover {
   transform: translateY(-12px);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 40px 85px rgba(0,0,0,0.55);
 }
 
-/* =====================================================
-   IMAGE AREA
-===================================================== */
+/* IMAGE */
+
 .product-image {
   width: 100%;
   height: 210px;
-  margin-bottom: 1rem;
-  position: relative;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 18px;
+  margin-bottom: 1rem;
 }
 
 .product-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  border-radius: 12px;
-
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-  transition: transform 0.7s ease;
+  transition: 0.6s ease;
 }
 
 .product-card:hover .product-image img {
   transform: scale(1.08);
 }
 
-/* =====================================================
-   CONTENT
-===================================================== */
+/* CONTENT */
+
 .product-content {
   text-align: center;
 }
 
-/* 🔥 TITLE FONT BIGGER */
 .product-content h3 {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  color: #7b2f00;
-  margin-bottom: 0.25rem;
+  color: #6a2a00;
   font-family: "Playfair Display", serif;
+  margin-bottom: 0.4rem;
 }
 
-/* =====================================================
-   DESCRIPTION (STANDARD + VENDOR LINE-CLAMP)
-===================================================== */
 .desc {
-  font-size: 0.85rem;
-  color: #4a240a;
-  line-height: 1.45;
-  margin: 0.35rem 0 0.9rem;
-
-  display: -webkit-box;
-  display: box;                 /* fallback */
-
-  -webkit-box-orient: vertical;
-  box-orient: vertical;
-
-  -webkit-line-clamp: 2;        /* Safari / Chrome */
-  line-clamp: 2;                /* ✅ standard */
-
-  overflow: hidden;
-  transition: all 0.35s ease;
-}
-
-/* 🔥 HOVER → FULL DESCRIPTION */
-.product-card:hover .desc {
-  -webkit-line-clamp: unset;
-  line-clamp: unset;
-  overflow: visible;
-
-  font-size: 0.9rem;
-  opacity: 0.95;
-}
-
-/* =====================================================
-   FOOTER
-===================================================== */
-.product-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #5a2c12;
+  margin-bottom: 0.9rem;
 }
 
 .price {
+  font-family: "Poppins", sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #7b2f00;
-}
-
-.cart-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  background: linear-gradient(135deg, #9c3f0a, #5a2400);
-  color: #fff;
-
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.cart-btn:hover {
-  transform: scale(1.12);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-}
-
-/* =====================================================
-   BEST SELLER – MINIMAL RIBBON
-===================================================== */
-.product-card.best-seller::before {
-  content: "Best Seller";
-  position: absolute;
-  top: 10px;
-  left: 10px;
-
-  font-size: 0.62rem;
-  font-weight: 700;
+  color: #894a0c;
   letter-spacing: 1px;
-  text-transform: uppercase;
-
-  padding: 5px 9px;
-  border-radius: 4px;
-
-  background: rgba(123, 47, 0, 0.9);
-  color: #fffdf6;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 /* =====================================================
-   ANIMATIONS
-===================================================== */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =====================================================
-   RESPONSIVE BREAKPOINTS
+   HOME BUTTON
 ===================================================== */
 
-/* Large laptops */
-@media (max-width: 1400px) {
-  .products__grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Laptops */
-@media (max-width: 1200px) {
-  .products__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Tablets */
-@media (max-width: 900px) {
-  .products__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Mobile */
-@media (max-width: 576px) {
-  .products__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .product-card {
-    height: 380px;
-  }
-
-  .product-image {
-    height: 190px;
-  }
-
-  .product-content h3 {
-    font-size: 1.3rem;
-  }
-
-  .desc {
-    font-size: 0.8rem;
-  }
-
-  .product-card:hover .desc {
-    font-size: 0.85rem;
-  }
-  
-}
-
-
-/* =====================================================
-   VIEW ALL PRODUCTS – PREMIUM CAFÉ BUTTON
-===================================================== */
-
-.view-all-wrapper {
+.home-top-bar {
   display: flex;
-  justify-content: flex-end;   /* 👉 RIGHT ALIGN */
-  margin-top: 2.5rem;
-  padding-right: 0.5rem;
+  margin-bottom: 1.8rem;
 }
 
 .view-all-btn {
-  background: linear-gradient(
-    135deg,
-    #f6e3b4,
-    #e2b874
-  );
+  margin-left: auto;
+  background: linear-gradient(135deg, #f6e3b4, #e2b874);
   color: #5a2400;
-
-  font-family: "Playfair Display", serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
   padding: 0.85rem 2.2rem;
   border-radius: 40px;
   border: none;
   cursor: pointer;
-
-  box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-
-  transition: all 0.35s ease;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  transition: 0.35s ease;
 }
 
-/* ☕ Hover – warm café glow */
 .view-all-btn:hover {
-  background: linear-gradient(
-    135deg,
-    #e2b874,
-    #f6e3b4
-  );
-  transform: translateY(-3px);
-  box-shadow:
-    0 16px 34px rgba(0, 0, 0, 0.35),
-    0 0 20px rgba(246, 227, 180, 0.6);
-}
-
-/* ✨ Click feel */
-.view-all-btn:active {
-  transform: translateY(0);
-  box-shadow:
-    0 8px 18px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
+  box-shadow: 0 30px 65px rgba(0,0,0,0.5);
 }
 
 /* =====================================================
-   MOBILE – CENTER BUTTON
+   RESPONSIVE
 ===================================================== */
+
+@media (max-width: 992px) {
+  .product-card {
+    min-width: 240px;
+    max-width: 240px;
+    height: 390px;
+  }
+}
+
 @media (max-width: 576px) {
-  .view-all-wrapper {
-    justify-content: center;
-    margin-top: 2rem;
+  .product-card {
+    min-width: 210px;
+    max-width: 210px;
+    height: 360px;
   }
 
-  .view-all-btn {
-    padding: 0.8rem 2rem;
-    font-size: 0.9rem;
+  .product-image {
+    height: 170px;
   }
 }

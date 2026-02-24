@@ -1,174 +1,336 @@
 /* =====================================================
-   ☕ PREMIUM HEADER + NAVIGATION STYLE
+   ☕ OLD HEADER EXACT MATCH (Material Compatible)
 ===================================================== */
 
-/* ===== NAV BASE LAYOUT ===== */
+/* ===== TOOLBAR BASE ===== */
 
-.nav {
+.premium-toolbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-color: #9c3f0a;
+  /* EXACT old color */
+  height: 100px;
+  /* same old height */
+  padding: 0 4rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  position: relative;
+  box-shadow: none;
+  /* old header had no heavy shadow */
+  font-family: 'Poppins', sans-serif;
+  transition: box-shadow .4s;
+  z-index: var(--z-fixed);
 }
 
 /* ===== LOGO ===== */
 
-.nav__logo {
+.logo-section {
   display: flex;
   align-items: center;
+  cursor: pointer;
 }
 
 .logo {
-  max-width: 160px;
-  height: auto;
+  height: 200px;
+  /* old logo size */
+ width: 180px;
+   transition: color .4s;
+}
+
+/* ===== SPACER ===== */
+
+.spacer {
+  flex: 1 1 auto;
 }
 
 /* ===== NAV LINKS ===== */
 
-.nav__list {
+.nav-links {
   display: flex;
-  gap: 28px;
-  list-style: none;
+  gap: 40px;
+  /* old spacing */
 }
 
-.nav__link {
-  text-decoration: none;
-  color: #fff;
+.nav-links .mat-mdc-button {
+  color: #fff !important;
   font-weight: 500;
-  letter-spacing: 0.5px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding: 0 !important;
+  min-width: unset;
+  background: transparent !important;
   transition: 0.3s ease;
-  cursor: pointer;
 }
 
-.nav__link:hover {
+.nav-links .mat-mdc-button:hover {
+  color: #ffd8a8 !important;
+}
+
+/* Remove ripple overlay */
+.nav-links .mat-mdc-button .mat-mdc-focus-indicator {
+  display: none;
+}
+
+/* ===== ICON BUTTONS ===== */
+
+.mat-mdc-icon-button {
+  color: #fff;
+  margin-left: 20px;
+  background: transparent !important;
+}
+
+.mat-mdc-icon-button mat-icon {
+  font-size: 24px;
+}
+
+.mat-mdc-icon-button:hover {
+  color: #ffd8a8;
+  transform: none;
+  /* old header didn't scale */
+}
+
+/* ===== DROPDOWN ===== */
+
+::ng-deep .premium-menu .mat-mdc-menu-panel {
+  background-color: #9c3f0a;
+  /* same as header */
+  border-radius: 6px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+::ng-deep .premium-menu .mat-mdc-menu-item {
+  color: #fff;
+  font-size: 14px;
+}
+
+::ng-deep .premium-menu .mat-mdc-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
   color: #ffd8a8;
 }
 
-/* ===== RIGHT SIDE ACTIONS ===== */
-
-.nav__actions {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+/* Divider */
+::ng-deep .mat-divider {
+  border-top-color: rgba(255, 255, 255, 0.15);
 }
 
-/* ===== CART ICON ===== */
+/* ===== RESPONSIVE ===== */
 
-.nav__cart {
-  position: relative;
-  font-size: 22px;
-  cursor: pointer;
-  color: #fff;
-  transition: 0.3s ease;
+@media (max-width: 992px) {
+  .nav-links {
+    display: none;
+  }
 }
 
-.nav__cart:hover {
-  transform: scale(1.15);
+/* ================= DROPDOWN FIX ONLY ================= */
+
+::ng-deep .premium-menu .mat-mdc-menu-panel {
+  background-color: #9c3f0a !important;
+  border-radius: 6px;
 }
 
-.nav__cart-badge {
-  position: absolute;
-  top: -8px;
-  right: -10px;
-  background: #ff6b6b;
-  color: white;
-  font-size: 11px;
-  padding: 3px 6px;
-  border-radius: 50px;
-  font-weight: 600;
+::ng-deep .premium-menu .mat-mdc-menu-item {
+  color: #fff !important;
 }
 
-/* ===== PROFILE AVATAR ===== */
-
-.nav__avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #8b4513, #a0522d);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+::ng-deep .premium-menu .mat-mdc-menu-item mat-icon {
+  color: #fff !important;
 }
 
-.nav__avatar:hover {
-  transform: scale(1.1);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+::ng-deep .premium-menu .mat-mdc-menu-item:hover {
+  background-color: rgba(255,255,255,0.08) !important;
+  color: #ffd8a8 !important;
 }
 
-/* ===== TOGGLE BUTTON ===== */
+::ng-deep .premium-menu .mat-mdc-menu-item:hover mat-icon {
+  color: #ffd8a8 !important;
+}
 
-.nav__toggle {
+::ng-deep .mat-divider {
+  border-top-color: rgba(255,255,255,0.15) !important;
+}
+
+/* ================= MOBILE HAMBURGER ================= */
+
+.hamburger {
   display: none;
-  font-size: 26px;
-  color: #fff;
-  cursor: pointer;
-}
-
-/* ===== MOBILE MENU (SLIDE PANEL) ===== */
-
-.nav__menu {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 60%;
-  height: 100%;
-  background-color: #2a1407;
-  padding: 80px 30px;
-  transition: 0.4s ease;
-  z-index: 999;
-}
-
-.show-menu {
-  right: 0;
-}
-
-.nav__menu .nav__list {
   flex-direction: column;
-  gap: 24px;
+  gap: 6px;
+  cursor: pointer;
+  margin-left: 20px;
 }
 
-/* ===== CLOSE ICON ===== */
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: #fff;
+  transition: 0.3s ease;
+  border-radius: 2px;
+}
 
-.nav__close {
-  position: absolute;
-  top: 25px;
-  right: 25px;
-  font-size: 24px;
-  cursor: pointer;
-  color: #fff;
+/* Animation to X */
+.hamburger span.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger span.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger span.open:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ================= MOBILE MENU ================= */
+
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 992px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: 100px; /* header height */
+    right: 0;
+    width: 70%;
+    height: calc(100% - 100px);
+    background-color: #9c3f0a;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 20px;
+    transform: translateX(100%);
+    transition: 0.3s ease;
+    z-index: 999;
+  }
+
+  .mobile-menu.open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu .mat-mdc-button {
+    color: #fff !important;
+    padding: 14px 0;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  .mobile-menu .mat-mdc-button:hover {
+    color: #ffd8a8 !important;
+  }
 }
 
 /* =====================================================
-   📱 RESPONSIVE DESIGN
+   📱 SAME LAYOUT FOR ALL SCREENS BELOW 992px
 ===================================================== */
 
 @media (max-width: 992px) {
 
-  .nav__list {
+  /* Header size consistent */
+  .premium-toolbar {
+    height: 85px;
+    padding: 0 2rem;
+  }
+
+  /* Logo fixed size */
+  .logo {
+    height: 150px;
+    width: auto;
+  }
+
+  /* Hide desktop links */
+  .nav-links {
     display: none;
   }
 
-  .nav__toggle {
-    display: block;
+  /* Show hamburger */
+  .hamburger {
+    display: flex;
   }
 
-  .nav__actions {
-    gap: 14px;
+  /* Keep spacing proper */
+  .mat-mdc-icon-button {
+    margin-left: 15px;
   }
 
-  .nav__avatar {
-    width: 34px;
-    height: 34px;
-    font-size: 13px;
+  /* Mobile menu alignment */
+  .mobile-menu {
+    top: 85px;
+    height: calc(100% - 85px);
+    width: 70%;
+  }
+}
+
+/* EXTRA SMALL SCREENS (≤576px) */
+/* IMPORTANT: DO NOT change layout structure */
+
+@media (max-width: 576px) {
+
+  .premium-toolbar {
+    height: 85px; /* keep SAME height */
+    padding: 0 1.5rem;
   }
 
-  .nav__cart {
-    font-size: 20px;
+  .logo {
+    height: 150px; /* slight reduce only */
   }
+
+  .mobile-menu {
+    width: 75%;
+  }
+}
+
+/* =====================================================
+   ☕ PREMIUM PROFILE DROPDOWN (Luxury Coffee Style)
+===================================================== */
+
+::ng-deep .premium-menu .mat-mdc-menu-panel {
+  background-color: #9c3f0a !important;  /* Same as header */
+  border-radius: 8px;
+  padding: 6px 0;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* Menu items */
+::ng-deep .premium-menu .mat-mdc-menu-item {
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+/* Icons inside dropdown */
+::ng-deep .premium-menu .mat-mdc-menu-item mat-icon {
+  color: #ffffff !important;
+  margin-right: 12px;
+}
+
+/* Hover effect (same as nav links) */
+::ng-deep .premium-menu .mat-mdc-menu-item:hover {
+  background-color: rgba(255,255,255,0.08) !important;
+  color: #ffd8a8 !important;
+}
+
+::ng-deep .premium-menu .mat-mdc-menu-item:hover mat-icon {
+  color: #ffd8a8 !important;
+}
+
+/* Divider styling */
+::ng-deep .premium-menu .mat-divider {
+  border-top-color: rgba(255,255,255,0.15) !important;
+  margin: 4px 0;
+}
+
+/* Remove default grey focus overlay */
+::ng-deep .mat-mdc-menu-item .mat-mdc-focus-indicator {
+  display: none !important;
 }

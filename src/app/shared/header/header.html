@@ -1,81 +1,67 @@
-<header class="header">
-  <nav class="nav container">
+<mat-toolbar class="premium-toolbar">
+  <!-- Logo -->
+  <div class="logo-section" (click)="navigate('/home')">
+    <img src="/assets/img/thursday-logo.png" class="logo" alt="Logo" />
+  </div>
 
-    <!-- LOGO -->
-    <a routerLink="/home" class="nav__logo">
-      <img class="logo" src="/assets/img/thursday-logo.png" alt="Logo" />
-    </a>
+  <span class="spacer"></span>
 
-    <!-- MENU -->
-    <div class="nav__menu" [class.show-menu]="menuOpen">
+  <!-- Navigation Links -->
+  <div class="nav-links">
+    <button mat-button (click)="navigate('/home')">HOME</button>
+    <button mat-button (click)="navigate('/popular')">POPULAR</button>
+    <button mat-button (click)="navigate('/about')">ABOUT US</button>
+    <button mat-button (click)="navigate('/products')">PRODUCTS</button>
+    <button mat-button (click)="navigate('/source')">SAUCER</button>
+    <button mat-button (click)="navigate('/contact')">CONTACT</button>
+  </div>
+  <!-- ===== MOBILE HAMBURGER ===== -->
+  <div class="hamburger" (click)="toggleMobile()">
+    <span [class.open]="mobileOpen"></span>
+    <span [class.open]="mobileOpen"></span>
+    <span [class.open]="mobileOpen"></span>
+  </div>
 
-      <ul class="nav__list">
+  <!-- ===== MOBILE MENU ===== -->
+  <div class="mobile-menu" [class.open]="mobileOpen">
+    <button mat-button (click)="navigate('/home'); closeMobile()">HOME</button>
+    <button mat-button (click)="navigate('/popular'); closeMobile()">POPULAR</button>
+    <button mat-button (click)="navigate('/about'); closeMobile()">ABOUT US</button>
+    <button mat-button (click)="navigate('/products'); closeMobile()">PRODUCTS</button>
+    <button mat-button (click)="navigate('/source'); closeMobile()">SAUCER</button>
+    <button mat-button (click)="navigate('/contact'); closeMobile()">CONTACT</button>
+  </div>
 
-        <li>
-          <a routerLink="/home"
-             routerLinkActive="active-link"
-             [routerLinkActiveOptions]="{ exact: true }"
-             class="nav__link"
-             (click)="closeMenu()">HOME</a>
-        </li>
+  <!-- Cart -->
+  <!-- <button mat-icon-button (click)="goToCart()">
+    <mat-icon>shopping_bag</mat-icon>
+  </button> -->
 
-        <li>
-          <a routerLink="/popular"
-             routerLinkActive="active-link"
-             class="nav__link"
-             (click)="closeMenu()">POPULAR</a>
-        </li>
+  <!-- Profile Dropdown -->
+  <button mat-icon-button [matMenuTriggerFor]="profileMenu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
 
-        <li>
-          <a routerLink="/about"
-             routerLinkActive="active-link"
-             class="nav__link"
-             (click)="closeMenu()">ABOUT US</a>
-        </li>
+  <mat-menu #profileMenu="matMenu" panelClass="coffee-profile-menu">
+    <button mat-menu-item (click)="goToProfile()">
+      <mat-icon>person</mat-icon>
+      <span>View Profile</span>
+    </button>
 
-        <li>
-          <a routerLink="/products"
-             routerLinkActive="active-link"
-             class="nav__link"
-             (click)="closeMenu()">PRODUCTS</a>
-        </li>
+    <button mat-menu-item (click)="goToCart()">
+      <mat-icon>shopping_cart</mat-icon>
+      <span>Cart</span>
+    </button>
+       <button mat-menu-item (click)="goToBlogs()">
+      <mat-icon>Blogs</mat-icon>
+      <span>Blogs</span>
+    </button>
 
-        <li>
-          <a routerLink="/source"
-             routerLinkActive="active-link"
-             class="nav__link"
-             (click)="closeMenu()">SAUCER</a>
-        </li>
+    <mat-divider></mat-divider>
 
-        <li>
-          <a routerLink="/contact"
-             routerLinkActive="active-link"
-             class="nav__link"
-             (click)="closeMenu()">CONTACT</a>
-        </li>
-
-        <li>
-          <a class="nav__link"
-             (click)="goToProfile()">PROFILE</a>
-        </li>
-
-        <li>
-          <a class="nav__link"
-             (click)="goToCart()">CART</a>
-        </li>
-
-      </ul>
-
-      <!-- CLOSE ICON -->
-      <div class="nav__close" (click)="closeMenu()">
-        <i class="ri-close-large-line"></i>
-      </div>
-    </div>
-
-    <!-- TOGGLE ICON -->
-    <div class="nav__toggle" (click)="toggleMenu()">
-      <i class="ri-apps-2-fill"></i>
-    </div>
-
-  </nav>
-</header>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>

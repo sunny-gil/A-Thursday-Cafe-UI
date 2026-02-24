@@ -1,7 +1,8 @@
 import {
   Component,
   OnInit,
-  AfterViewInit
+  OnDestroy,
+  ChangeDetectorRef
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardService } from '../../service/dashboard.service';
@@ -32,24 +33,45 @@ import { SourceComponent } from '../source/source';
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
 })
-export class DashboardComponent implements OnInit, AfterViewInit {
+export class DashboardComponent implements OnInit, OnDestroy {
 
   homeData: any = null;
+  private observer!: IntersectionObserver;
 
-  constructor(private dashboardService: DashboardService) {}
+  constructor(
+    private dashboardService: DashboardService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
-    this.dashboardService.getHomeData().subscribe(res => {
-      this.homeData = res.data;
+    this.loadHomeData();
+  }
+
+  loadHomeData(): void {
+    this.dashboardService.getHomeData().subscribe({
+      next: (res) => {
+        this.homeData = res.data;
+
+        // Force UI update
+        this.cdr.detectChanges();
+
+        // Wait for DOM render then attach observer
+        setTimeout(() => {
+          this.initObserver();
+        });
+      },
+      error: (err) => {
+        console.error('Home API Error:', err);
+      }
     });
   }
 
-  ngAfterViewInit(): void {
+  initObserver(): void {
 
     const isMobile = window.innerWidth <= 600;
 
-    const observer = new IntersectionObserver(
-      entries => {
+    this.observer = new IntersectionObserver(
+      (entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
@@ -65,6 +87,12 @@ export class DashboardComponent implements OnInit, AfterViewInit {
 
     document
       .querySelectorAll('.cafe-section')
-      .forEach(section => observer.observe(section));
+      .forEach(section => this.observer.observe(section));
+  }
+
+  ngOnDestroy(): void {
+    if (this.observer) {
+      this.observer.disconnect();
+    }
   }
 }

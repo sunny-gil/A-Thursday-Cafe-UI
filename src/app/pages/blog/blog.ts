@@ -2,8 +2,10 @@ import {
   Component,
   Input,
   OnInit,
-  AfterViewInit
+  AfterViewInit,
+  ChangeDetectorRef
 } from '@angular/core';
+
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,8 +18,7 @@ import { BlogService } from '../../service/blog.service';
   templateUrl: './blog.html',
   styleUrls: ['./blog.css'],
 })
-export class BlogComponent
-  implements OnInit, AfterViewInit {
+export class BlogComponent implements OnInit, AfterViewInit {
 
   @Input() limit: number | null = null;
 
@@ -34,7 +35,8 @@ export class BlogComponent
 
   constructor(
     private blogService: BlogService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef   // ✅ Added
   ) {}
 
   ngOnInit(): void {
@@ -48,9 +50,16 @@ export class BlogComponent
   /* ================= LOAD ================= */
   loadBlogs(): void {
     this.blogService.getBlogs().subscribe(res => {
-      this.blogs = this.limit ? res.slice(0, this.limit) : res;
+      const data = this.limit ? res.slice(0, this.limit) : res;
 
-      // wait DOM render
+      this.blogs = data.map((b: any) => ({
+        ...b,
+        likes: b.likes || 0,
+        liked: false
+      }));
+
+      this.cdr.detectChanges();   // ✅ Force UI update
+
       setTimeout(() => this.initScrollAnimation(), 100);
     });
   }
@@ -81,6 +90,7 @@ export class BlogComponent
   /* ================= MODALS ================= */
   openReadBlog(blog: any) {
     this.selectedBlog = blog;
+    this.cdr.detectChanges();   // ✅ ensure modal updates
   }
 
   closeReadBlog() {
@@ -114,6 +124,7 @@ export class BlogComponent
     this.blogService.addBlog(fd).subscribe(() => {
       this.closeAddBlogModal();
       this.loadBlogs();
+      this.cdr.detectChanges();   // ✅ refresh UI after add
     });
   }
 
@@ -121,5 +132,18 @@ export class BlogComponent
     this.title = '';
     this.content = '';
     this.image = null as any;
+  }
+
+  /* ================= LIKE FUNCTION ================= */
+  toggleLike(blog: any) {
+    blog.liked = !blog.liked;
+
+    if (blog.liked) {
+      blog.likes = (blog.likes || 0) + 1;
+    } else {
+      blog.likes = blog.likes - 1;
+    }
+
+    this.cdr.detectChanges();   // ✅ instant UI update
   }
 }

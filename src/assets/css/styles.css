@@ -1293,3 +1293,46 @@ img {
   transform: translateY(-4px);
   color: var(--first-color);
 }
+/* =====================================================
+   ☕ COFFEE PROFILE DROPDOWN (Scoped - No Global Effect)
+===================================================== */
+
+.coffee-profile-menu {
+  background-color: #9c3f0a !important;
+  border-radius: 8px !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35) !important;
+  padding: 6px 0;
+}
+
+/* Menu items */
+.coffee-profile-menu .mat-mdc-menu-item {
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Icons */
+.coffee-profile-menu .mat-mdc-menu-item mat-icon {
+  color: #ffffff !important;
+}
+
+/* Hover */
+.coffee-profile-menu .mat-mdc-menu-item:hover {
+  background-color: rgba(255,255,255,0.08) !important;
+  color: #ffd8a8 !important;
+}
+
+.coffee-profile-menu .mat-mdc-menu-item:hover mat-icon {
+  color: #ffd8a8 !important;
+}
+
+/* Divider */
+.coffee-profile-menu .mat-divider {
+  border-top-color: rgba(255,255,255,0.15) !important;
+}
+
+/* Remove grey focus overlay */
+.coffee-profile-menu .mat-mdc-focus-indicator {
+  display: none !important;
+}

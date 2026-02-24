@@ -1,66 +1,67 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatDividerModule,
+  ],
   templateUrl: './header.html',
+  styleUrls: ['./header.css'],
 })
 export class HeaderComponent {
-
-  menuOpen = false;
+  mobileOpen = false;
 
   constructor(private router: Router) {}
 
-  toggleMenu() {
-    this.menuOpen = !this.menuOpen;
-  }
-
-  closeMenu() {
-    this.menuOpen = false;
-  }
-
-  /**
-   * 🔥 MAIN FIX
-   * Same route par bhi click hone par
-   * API first click me hi chale
-   */
   navigate(path: string) {
-    this.closeMenu();
-
-    if (this.router.url === path) {
-      // force reload same route
-      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-        this.router.navigate([path]);
-      });
-    } else {
-      this.router.navigate([path]);
-    }
+    this.router.navigate([path]);
   }
 
+  toggleMobile() {
+    this.mobileOpen = !this.mobileOpen;
+  }
+
+  closeMobile() {
+    this.mobileOpen = false;
+  }
   goToProfile() {
     const token = localStorage.getItem('token');
-
-    this.closeMenu();
-
-    if (token) {
-      this.navigate('/profile');
-    } else {
-      this.navigate('/login');
-    }
+    token ? this.router.navigate(['/profile']) : this.router.navigate(['/login']);
   }
 
-    goToCart() {
+  goToCart() {
     const token = localStorage.getItem('token');
+    token ? this.router.navigate(['/cart']) : this.router.navigate(['/login']);
+  }
+  goToBlogs() {
+    const token = localStorage.getItem('token');
+    token ? this.router.navigate(['/blogs']) : this.router.navigate(['/login']);
+  }
 
-    this.closeMenu();
+  logout() {
+    localStorage.removeItem('token');
+    this.router.navigate(['/login']);
+  }
 
-    if (token) {
-      this.navigate('/cart');
-    } else {
-      this.navigate('/login');
+  @HostListener('document:click', ['$event'])
+  handleClick(event: any) {
+    if (!event.target.closest('.mobile-menu') && !event.target.closest('.hamburger')) {
+      this.mobileOpen = false;
     }
   }
 }
