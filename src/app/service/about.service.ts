@@ -4,15 +4,15 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AboutService {
-    private apiUrl = `${environment.API_BASE_URL}/about`;
+  private apiUrl = `${environment.API_BASE_URL}/about`;
 
   constructor(private http: HttpClient) {}
 
   getAbout(): Observable<any> {
-    console.log(this.apiUrl)
+    console.log(this.apiUrl);
     return this.http.get<any>(this.apiUrl);
   }
 }

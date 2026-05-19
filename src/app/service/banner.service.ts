@@ -4,10 +4,9 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class BannerService {
-
   // 👇 Ye URL browser me tumne test kiya hai
   private apiUrl = `${environment.API_BASE_URL}/banner`;
 

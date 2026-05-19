@@ -33,7 +33,6 @@
   font-display: swap;
 }
 
-
 /*=============== VARIABLES CSS ===============*/
 :root {
   --header-height: 3.5rem;
@@ -43,17 +42,17 @@
   --first-color: #fff5db;
   --first-color-alt: #9d3f0c;
   --title-color: #9d3f0c;
-  --text-color: #533A33;
+  --text-color: #533a33;
   --white-color: #f5e3b3;
   --dark-color: #9d3f0c;
-  --body-color:#9d3f0c;
+  --body-color: #9d3f0c;
   --body-white-color: #f5e3b3;
-  --body-first-color: #9d3f0c;;
+  --body-first-color: #9d3f0c;
 
   /*========== Font and typography ==========*/
   /*.5rem = 8px | 1rem = 16px ...*/
---body-font: "PPAcma", sans-serif;
---second-font: "PPAcma", sans-serif;
+  --body-font: 'PPAcma', sans-serif;
+  --second-font: 'PPAcma', sans-serif;
 
   --biggest-font-size: 4.5rem;
   --big-font-size: 2.5rem;
@@ -104,11 +103,15 @@ h2 {
   font-weight: 600; /* Semibold */
 }
 
-h3, h4 {
+h3,
+h4 {
   font-weight: 600;
 }
 
-p, span, a, li {
+p,
+span,
+a,
+li {
   font-weight: 300; /* Light */
 }
 
@@ -377,11 +380,13 @@ img {
 .button {
   display: inline-flex;
   justify-content: center;
-  background-color:#9d3f0c;
-  color:   #fff5db;
+  background-color: #9d3f0c;
+  color: #fff5db;
   padding: 1rem 2rem;
   font-weight: var(--font-semi-bold);
-  transition: background 0.4s, box-shadow 0.4s;
+  transition:
+    background 0.4s,
+    box-shadow 0.4s;
 }
 
 .button:hover {
@@ -714,11 +719,7 @@ img {
   width: 230px;
   position: absolute;
   top: -2.5rem;
-  mask-image: linear-gradient(
-    to bottom,
-    var(--first-color) 80%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(to bottom, var(--first-color) 80%, transparent 100%);
 }
 
 /*=============== FOOTER ===============*/
@@ -815,7 +816,9 @@ img {
   padding: 6px;
   font-size: 1.25rem;
   z-index: var(--z-tooltip);
-  transition: bottom 0.4s, transform 0.4s;
+  transition:
+    bottom 0.4s,
+    transform 0.4s;
 }
 
 .scrollup:hover {
@@ -1280,13 +1283,12 @@ img {
   color: #f5e3b3;
 }
 
-
-
-
 .footer__social-link {
   font-size: 1.6rem;
   color: var(--white-color);
-  transition: transform 0.3s, color 0.3s;
+  transition:
+    transform 0.3s,
+    color 0.3s;
 }
 
 .footer__social-link:hover {
@@ -1300,7 +1302,7 @@ img {
 .coffee-profile-menu {
   background-color: #9c3f0a !important;
   border-radius: 8px !important;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.35) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35) !important;
   padding: 6px 0;
 }
 
@@ -1319,7 +1321,7 @@ img {
 
 /* Hover */
 .coffee-profile-menu .mat-mdc-menu-item:hover {
-  background-color: rgba(255,255,255,0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
   color: #ffd8a8 !important;
 }
 
@@ -1329,7 +1331,7 @@ img {
 
 /* Divider */
 .coffee-profile-menu .mat-divider {
-  border-top-color: rgba(255,255,255,0.15) !important;
+  border-top-color: rgba(255, 255, 255, 0.15) !important;
 }
 
 /* Remove grey focus overlay */

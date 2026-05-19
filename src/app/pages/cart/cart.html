@@ -1,5 +1,4 @@
 <section class="cart-wrapper">
-
   <div class="cart-header">
     <h2>Your Coffee Cart ☕</h2>
   </div>
@@ -9,9 +8,7 @@
   </div>
 
   <div class="cart-grid">
-
     <div class="cart-card" *ngFor="let item of cartItems">
-
       <div class="image-box">
         <img [src]="item.saucer_image" />
       </div>
@@ -26,18 +23,11 @@
           <button (click)="increaseQty(item)">+</button>
         </div>
 
-        <p class="subtotal">
-          ₹{{ item.saucer_price * item.quantity }}
-        </p>
+        <p class="subtotal">₹{{ item.saucer_price * item.quantity }}</p>
 
-        <button class="remove-btn" (click)="removeItem(item)">
-          Remove
-        </button>
-
+        <button class="remove-btn" (click)="removeItem(item)">Remove</button>
       </div>
-
     </div>
-
   </div>
 
   <div class="cart-summary" *ngIf="cartItems.length > 0">
@@ -46,19 +36,14 @@
       <span class="total-price">₹{{ getTotal() }}</span>
     </div>
 
-<button class="checkout-btn" (click)="openPaymentModal()">
-  Proceed to Checkout
-</button>
-
+    <button class="checkout-btn" (click)="openPaymentModal()">Proceed to Checkout</button>
   </div>
 </section>
 
-  <!-- PAYMENT MODAL -->
+<!-- PAYMENT MODAL -->
 <!-- PAYMENT MODAL -->
 <div class="payment-modal" *ngIf="showPaymentModal">
-
   <div class="payment-content">
-
     <h2>Confirm Your Order ☕</h2>
 
     <div class="customer-info">
@@ -75,7 +60,7 @@
         <span>₹{{ item.saucer_price * item.quantity }}</span>
       </div>
 
-      <hr>
+      <hr />
 
       <div class="order-total">
         <strong>Total:</strong>
@@ -87,7 +72,5 @@
       <button class="cancel-btn" (click)="closeModal()">Cancel</button>
       <button class="pay-btn" (click)="openRazorpay()">Pay Now</button>
     </div>
-
   </div>
-
 </div>

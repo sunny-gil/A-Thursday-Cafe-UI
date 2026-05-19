@@ -1,13 +1,13 @@
 /* ===== LOGIN PAGE ===== */
 
 .page {
-  min-height: 100vh; 
+  min-height: 100vh;
   min-height: calc(100vh - 80px); /* navbar space */
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: "Playfair Display", serif;
-  background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085");
+  font-family: 'Playfair Display', serif;
+  background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -23,7 +23,7 @@
 }
 
 .page::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: rgba(20, 10, 5, 0.88);
@@ -38,7 +38,7 @@
   border-radius: 25px;
   background: #9d3f0c;
   backdrop-filter: blur(18px);
-  box-shadow: 0 35px 90px rgba(0,0,0,0.8);
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.8);
   text-align: center;
   z-index: 2;
   animation: loginEntry 1s ease;
@@ -61,7 +61,7 @@
   height: 100px;
   margin: auto;
   border-radius: 50%;
-  background: linear-gradient(145deg,#6f4e37,#3e2723);
+  background: linear-gradient(145deg, #6f4e37, #3e2723);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,8 +72,12 @@
 }
 
 @keyframes floatLogo {
-  from { transform: translateY(-6px); }
-  to { transform: translateY(6px); }
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
 }
 
 /* TEXT */
@@ -98,15 +102,15 @@ input {
   margin-bottom: 25px;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(255,255,255,0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
   color: #fff;
   font-size: 15px;
   outline: none;
-  font-family: "Playfair Display", serif;
+  font-family: 'Playfair Display', serif;
 }
 
 input::placeholder {
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 input:focus {
@@ -119,7 +123,7 @@ input:focus {
   padding: 15px;
   border-radius: 35px;
   border: none;
-  background: linear-gradient(135deg,#c6a27e,#6f4e37);
+  background: linear-gradient(135deg, #c6a27e, #6f4e37);
   color: #fff;
   font-weight: 700;
   font-size: 17px;
@@ -130,7 +134,7 @@ input:focus {
 
 .coffee-btn:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
 }
 
 /* BOTTOM TEXT */

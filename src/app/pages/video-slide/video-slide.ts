@@ -8,6 +8,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./video-slide.css'],
 })
 export class VideoSlideComponent {
- videoSrc = 'assets/videos/810-360 (1).mp4';
+  videoSrc = 'assets/videos/810-360 (1).mp4';
 }
- 

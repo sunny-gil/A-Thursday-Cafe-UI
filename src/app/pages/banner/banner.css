@@ -49,7 +49,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  cursor: pointer;                 /* 👈 click hint */
-  transition: opacity 0.5s ease;   /* 👈 smooth */
+  cursor: pointer; /* 👈 click hint */
+  transition: opacity 0.5s ease; /* 👈 smooth */
 }
-

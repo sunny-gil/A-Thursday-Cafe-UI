@@ -14,31 +14,33 @@ interface AboutItem {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './about.html',
-  styleUrls: ['./about.css']
+  styleUrls: ['./about.css'],
 })
 export class aboutComponent implements OnInit {
-
   aboutData!: AboutItem;
 
   // OLD variables – unchanged
   isLoading = true;
   errorMessage = '';
 
-  constructor(private aboutService: AboutService, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private aboutService: AboutService,
+    private cdr: ChangeDetectorRef,
+  ) {}
 
   ngOnInit(): void {
     // OLD behaviour – same
     this.isLoading = true;
 
-    this.aboutService.getAbout()
+    this.aboutService
+      .getAbout()
       .pipe(
         take(1), // ✅ single subscription (safe)
         finalize(() => {
           // ✅ loader closes immediately after API response
           this.isLoading = false;
-           this.cdr.detectChanges(); // ✅ loader close hone ke baad trigger
-        })
-        
+          this.cdr.detectChanges(); // ✅ loader close hone ke baad trigger
+        }),
       )
       .subscribe({
         next: (res) => {
@@ -49,8 +51,8 @@ export class aboutComponent implements OnInit {
         },
         error: () => {
           this.errorMessage = 'Failed to load about section';
-        }
+        },
       });
-       this.cdr.detectChanges();
+    this.cdr.detectChanges();
   }
 }

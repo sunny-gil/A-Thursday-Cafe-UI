@@ -4,9 +4,7 @@ import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class SaucerService {
-
-  
-    private apiUrl = `${environment.API_BASE_URL}/saucers`;
+  private apiUrl = `${environment.API_BASE_URL}/saucers`;
 
   constructor(private http: HttpClient) {}
 

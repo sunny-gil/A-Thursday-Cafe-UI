@@ -8,9 +8,8 @@ describe('VideoSlide', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [VideoSlideComponent]
-    })
-    .compileComponents();
+      imports: [VideoSlideComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(VideoSlideComponent);
     component = fixture.componentInstance;

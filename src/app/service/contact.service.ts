@@ -4,10 +4,9 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ContactService {
-
   private apiUrl = `${environment.API_BASE_URL}/contact`;
 
   constructor(private http: HttpClient) {}

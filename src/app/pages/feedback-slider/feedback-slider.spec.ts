@@ -8,9 +8,8 @@ describe('FeedbackSlider', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FeedbackSlider]
-    })
-    .compileComponents();
+      imports: [FeedbackSlider],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FeedbackSlider);
     component = fixture.componentInstance;

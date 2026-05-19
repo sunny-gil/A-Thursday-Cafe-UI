@@ -4,10 +4,9 @@ import { Observable, shareReplay } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PopularService {
-
   private apiUrl = `${environment.API_BASE_URL}/product/popular`;
 
   // 🔥 NEW: cache observable
@@ -16,11 +15,10 @@ export class PopularService {
   constructor(private http: HttpClient) {}
 
   getPopular(): Observable<any> {
-
     // 🔥 NEW: agar cache already hai to wahi return
     if (!this.popularCache$) {
       this.popularCache$ = this.http.get<any>(this.apiUrl).pipe(
-        shareReplay(1) // ✅ cache last response
+        shareReplay(1), // ✅ cache last response
       );
     }
 

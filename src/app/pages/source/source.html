@@ -9,11 +9,7 @@
       (click)="selectItem(i)"
       [class.active]="selectedIndex === i"
     >
-      <img
-        [src]="item.image"
-        class="source-image cafe-float"
-        alt="{{ item.name }}"
-      />
+      <img [src]="item.image" class="source-image cafe-float" alt="{{ item.name }}" />
 
       <h3>{{ item.name }}</h3>
       <p class="desc">{{ item.description }}</p>
@@ -21,20 +17,13 @@
 
       <!-- ACTION AREA -->
       <div class="card-actions" *ngIf="selectedIndex === i" (click)="$event.stopPropagation()">
-
         <div class="qty-box">
           <button (click)="decreaseQty(i)">−</button>
           <span>{{ quantities[i] }}</span>
           <button (click)="increaseQty(i)">+</button>
         </div>
 
-        <button
-          class="confirm-btn"
-          (click)="addToCart(item, i, $event)"
-        >
-          Add to Cart
-        </button>
-
+        <button class="confirm-btn" (click)="addToCart(item, i, $event)">Add to Cart</button>
       </div>
     </div>
   </div>

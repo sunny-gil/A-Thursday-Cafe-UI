@@ -18,7 +18,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(226,184,116,0.08);
+  background: rgba(226, 184, 116, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,14 +31,14 @@
   background: #e2b874;
   color: #140700;
   transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(226,184,116,0.4);
+  box-shadow: 0 12px 30px rgba(226, 184, 116, 0.4);
 }
 
 /* ================= DIVIDER ================= */
 
 .premium-divider {
   height: 1px;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   margin: 0 3rem;
 }
 

@@ -1,6 +1,6 @@
 /* ================= THEME ================= */
 .cafe-theme {
-  background: #9D3F0C;
+  background: #9d3f0c;
   padding: 4rem 1.5rem;
   font-family: 'Poppins', sans-serif;
   margin-top: 3%;
@@ -51,7 +51,7 @@
   /* display: flex; */
   gap: 1.2rem;
   align-items: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
 /* IMAGE */
@@ -79,20 +79,19 @@
   line-height: 1.4;
 
   /* Required for line-clamp */
-  display: -webkit-box;      /* WebKit */
-  display: box;              /* old fallback */
+  display: -webkit-box; /* WebKit */
+  display: box; /* old fallback */
 
   -webkit-box-orient: vertical;
   box-orient: vertical;
 
   /* Line clamp */
-  -webkit-line-clamp: 2;     /* Chrome, Safari */
-  line-clamp: 2;             /* Standard property */
+  -webkit-line-clamp: 2; /* Chrome, Safari */
+  line-clamp: 2; /* Standard property */
 
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 
 /* READ MORE */
 .read-more {
@@ -135,12 +134,12 @@
   border: none;
   cursor: pointer;
 }
-.view-all-btn:hover{
-   background: #3b1f0f;
+.view-all-btn:hover {
+  background: #3b1f0f;
   color: #fff;
 }
-.close-btn{
-   background: #3b1f0f;
+.close-btn {
+  background: #3b1f0f;
   color: #fff;
   padding: 0.6rem 1.6rem;
   border-radius: 30px;
@@ -152,7 +151,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -253,8 +252,8 @@
   color: #3b1f0f;
 }
 
-.add-blog-left input[type="text"],
-.add-blog-left input[type="file"] {
+.add-blog-left input[type='text'],
+.add-blog-left input[type='file'] {
   width: 100%;
   padding: 0.7rem 0.8rem;
   border-radius: 12px;
@@ -303,7 +302,7 @@
 }
 
 /* Improve file input look (basic) */
-.add-blog-left input[type="file"] {
+.add-blog-left input[type='file'] {
   background: #fff;
 }
 
@@ -326,7 +325,7 @@
   .close-btn {
     width: 100%;
   }
-}/* ================= SCROLL CAFÉ ANIMATION (ADD-ON) ================= */
+} /* ================= SCROLL CAFÉ ANIMATION (ADD-ON) ================= */
 
 /* Card stays visible */
 .blog-card {
@@ -338,7 +337,7 @@
 /* Triggered on scroll */
 .blog-card.animate {
   transform: translateY(0);
-  box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
 }
 
 /* Soft hover lift */
@@ -359,7 +358,6 @@
     transform: scale(1.06);
   }
 }
-
 
 /* ================= LIKE SYSTEM ================= */
 
@@ -396,9 +394,15 @@
 
 /* pop animation */
 @keyframes heartPop {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.4); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .like-count {

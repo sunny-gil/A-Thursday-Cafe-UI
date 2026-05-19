@@ -4,14 +4,15 @@
 
     <!-- FORM -->
     <form [formGroup]="registerForm" (ngSubmit)="register()">
-
       <!-- Full Name -->
       <div class="input-group">
         <input type="text" formControlName="username" required />
         <label>Full Name <span class="required">*</span></label>
 
         <div class="error-box">
-          <small *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
+          <small
+            *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid"
+          >
             Full Name is required
           </small>
         </div>
@@ -23,10 +24,18 @@
         <label>Email Address <span class="required">*</span></label>
 
         <div class="error-box">
-          <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']">
+          <small
+            *ngIf="
+              registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']
+            "
+          >
             Email is required
           </small>
-          <small *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['email']">
+          <small
+            *ngIf="
+              registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['email']
+            "
+          >
             Enter valid email
           </small>
         </div>
@@ -38,10 +47,19 @@
         <label>Mobile Number <span class="required">*</span></label>
 
         <div class="error-box">
-          <small *ngIf="registerForm.get('mobile')?.touched && registerForm.get('mobile')?.errors?.['required']">
+          <small
+            *ngIf="
+              registerForm.get('mobile')?.touched &&
+              registerForm.get('mobile')?.errors?.['required']
+            "
+          >
             Mobile is required
           </small>
-          <small *ngIf="registerForm.get('mobile')?.touched && registerForm.get('mobile')?.errors?.['pattern']">
+          <small
+            *ngIf="
+              registerForm.get('mobile')?.touched && registerForm.get('mobile')?.errors?.['pattern']
+            "
+          >
             Must be 10 digits
           </small>
         </div>
@@ -58,9 +76,11 @@
 
       <!-- Confirm Password -->
       <div class="input-group password-group">
-        <input [type]="showConfirmPassword ? 'text' : 'password'"
-               formControlName="confirmPassword"
-               required />
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          required
+        />
         <label>Confirm Password</label>
         <span class="eye-icon" (click)="toggleConfirmPassword()">
           {{ showConfirmPassword ? '🙈' : '👁' }}
@@ -69,19 +89,20 @@
 
       <!-- Password Mismatch -->
       <div class="error-box">
-        <small *ngIf="registerForm.errors?.['passwordMismatch'] &&
-                      registerForm.get('confirmPassword')?.touched">
+        <small
+          *ngIf="
+            registerForm.errors?.['passwordMismatch'] &&
+            registerForm.get('confirmPassword')?.touched
+          "
+        >
           Passwords do not match
         </small>
       </div>
 
       <!-- SUBMIT BUTTON -->
-     <button class="coffee-btn"
-        type="submit"
-        [disabled]="isSubmitting">
-  {{ isSubmitting ? 'Please wait...' : 'Join Now' }}
-</button>
-
+      <button class="coffee-btn" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Please wait...' : 'Join Now' }}
+      </button>
     </form>
 
     <p class="bottom-text">
@@ -91,24 +112,17 @@
   </div>
 </div>
 
-
 <!-- ================= OTP MODAL ================= -->
 <div class="modal" *ngIf="showOtpModal">
   <div class="modal-card">
     <h2>Verify OTP</h2>
     <p>Enter the 6-digit OTP sent to your email</p>
 
-    <input type="text"
-           [(ngModel)]="otpValue"
-           maxlength="6"
-           placeholder="Enter OTP" />
+    <input type="text" [(ngModel)]="otpValue" maxlength="6" placeholder="Enter OTP" />
 
-    <button class="coffee-btn" (click)="verifyOtp()">
-      Verify OTP
-    </button>
+    <button class="coffee-btn" (click)="verifyOtp()">Verify OTP</button>
   </div>
 </div>
-
 
 <!-- ================= SUCCESS MODAL ================= -->
 <div class="modal" *ngIf="showSuccessModal">
@@ -116,8 +130,6 @@
     <h2>Registration Completed 🎉</h2>
     <p>You earned <strong>100 Beens!</strong></p>
 
-    <button class="coffee-btn" (click)="goLogin()">
-      Go to Login
-    </button>
+    <button class="coffee-btn" (click)="goLogin()">Go to Login</button>
   </div>
 </div>

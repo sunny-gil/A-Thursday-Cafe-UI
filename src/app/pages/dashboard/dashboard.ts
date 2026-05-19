@@ -1,9 +1,4 @@
-import {
-  Component,
-  OnInit,
-  OnDestroy,
-  ChangeDetectorRef
-} from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardService } from '../../service/dashboard.service';
 
@@ -28,19 +23,18 @@ import { SourceComponent } from '../source/source';
     aboutComponent,
     FeedbackComponent,
     ProductsComponent,
-    SourceComponent
+    SourceComponent,
   ],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css'],
 })
 export class DashboardComponent implements OnInit, OnDestroy {
-
   homeData: any = null;
   private observer!: IntersectionObserver;
 
   constructor(
     private dashboardService: DashboardService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -62,17 +56,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         console.error('Home API Error:', err);
-      }
+      },
     });
   }
 
   initObserver(): void {
-
     const isMobile = window.innerWidth <= 600;
 
     this.observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
           } else {
@@ -81,13 +74,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
         });
       },
       {
-        threshold: isMobile ? 0.15 : 0.25
-      }
+        threshold: isMobile ? 0.15 : 0.25,
+      },
     );
 
-    document
-      .querySelectorAll('.cafe-section')
-      .forEach(section => this.observer.observe(section));
+    document.querySelectorAll('.cafe-section').forEach((section) => this.observer.observe(section));
   }
 
   ngOnDestroy(): void {

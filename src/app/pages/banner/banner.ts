@@ -8,12 +8,10 @@ import { environment } from '../../../environments/environment';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './banner.html',
-  styleUrls: ['./banner.css']
+  styleUrls: ['./banner.css'],
 })
 export class BannerComponent implements OnInit, OnDestroy {
-
-
-   banners: any[] = [];
+  banners: any[] = [];
 
   currentIndex = 0;
   intervalId: any;
@@ -37,7 +35,7 @@ export class BannerComponent implements OnInit, OnDestroy {
           this.startSlider();
         }
       },
-      error: (err) => console.error(err)
+      error: (err) => console.error(err),
     });
   }
 
@@ -58,13 +56,11 @@ export class BannerComponent implements OnInit, OnDestroy {
   }
 
   next() {
-    this.currentIndex =
-      (this.currentIndex + 1) % this.banners.length;
+    this.currentIndex = (this.currentIndex + 1) % this.banners.length;
   }
 
   prev() {
-    this.currentIndex =
-      (this.currentIndex - 1 + this.banners.length) % this.banners.length;
+    this.currentIndex = (this.currentIndex - 1 + this.banners.length) % this.banners.length;
   }
 
   /* ===== CLICK EVENTS ===== */

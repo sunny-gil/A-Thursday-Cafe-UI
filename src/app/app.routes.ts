@@ -14,7 +14,6 @@ import { RegisterComponent } from './pages/register/register';
 import { BlogComponent } from './pages/blog/blog';
 
 export const routes: Routes = [
-
   // ✅ DEFAULT
   { path: '', redirectTo: 'home', pathMatch: 'full' },
 
@@ -22,44 +21,44 @@ export const routes: Routes = [
   {
     path: 'home',
     component: DashboardComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
 
   // ✅ OTHER PAGES (ALL FIXED)
   {
     path: 'popular',
     component: popularComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
   {
     path: 'about',
     component: aboutComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
   {
     path: 'products',
     component: ProductsComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
   {
     path: 'source',
     component: SourceComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
   {
     path: 'cart',
     component: CartComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
   {
     path: 'contact',
     component: contactComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
-   {
+  {
     path: 'blogs',
     component: BlogComponent,
-    runGuardsAndResolvers: 'always'
+    runGuardsAndResolvers: 'always',
   },
 
   // AUTH
@@ -68,16 +67,16 @@ export const routes: Routes = [
 
   { path: 'profile', component: profileComponent },
 
-  { path: '**', redirectTo: 'home' }
+  { path: '**', redirectTo: 'home' },
 ];
 
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
       preloadingStrategy: PreloadAllModules,
-      onSameUrlNavigation: 'reload' // 🔥 KEY
-    })
+      onSameUrlNavigation: 'reload', // 🔥 KEY
+    }),
   ],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}

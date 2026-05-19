@@ -4,11 +4,10 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class FeedbackService {
-
-  private apiUrl = `${environment.API_BASE_URL}/feedback`
+  private apiUrl = `${environment.API_BASE_URL}/feedback`;
 
   constructor(private http: HttpClient) {}
 
@@ -24,9 +23,9 @@ export class FeedbackService {
   // =============================
   createFeedback(data: { rating: number; message: string }): Observable<any> {
     const token = localStorage.getItem('token');
-console.log(token)
+    console.log(token);
     const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`,
     });
 
     return this.http.post(this.apiUrl, data, { headers });

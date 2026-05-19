@@ -33,7 +33,7 @@
 }
 
 .greet-badge {
-  background: rgba(0,0,0,0.15);
+  background: rgba(0, 0, 0, 0.15);
   padding: 8px 18px;
   border-radius: 30px;
   font-weight: bold;
@@ -85,7 +85,7 @@
 .line {
   width: clamp(40px, 8vw, 80px);
   height: 4px;
-  background: rgba(0,0,0,0.25);
+  background: rgba(0, 0, 0, 0.25);
   border-radius: 10px;
 }
 
@@ -182,8 +182,12 @@
   margin-top: 4px;
 }
 
-.plus { color: green; }
-.minus { color: red; }
+.plus {
+  color: green;
+}
+.minus {
+  color: red;
+}
 
 /* ================= EMPTY STATE ================= */
 
@@ -215,7 +219,6 @@
 /* ================= RESPONSIVE ================= */
 
 @media (max-width: 992px) {
-
   .level-card {
     justify-content: center;
     gap: 20px;
@@ -224,11 +227,9 @@
   .line {
     display: none;
   }
-
 }
 
 @media (max-width: 768px) {
-
   .greeting-card {
     flex-direction: column;
     align-items: flex-start;
@@ -246,11 +247,9 @@
   .filters button {
     margin: 5px 5px 0 0;
   }
-
 }
 
 @media (max-width: 480px) {
-
   .greeting-card h2 {
     font-size: 18px;
   }
@@ -262,5 +261,4 @@
   .order {
     flex-direction: column;
   }
-
 }

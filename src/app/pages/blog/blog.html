@@ -1,29 +1,19 @@
 <!-- ================= BLOG SECTION ================= -->
 <section class="blog-section cafe-theme">
-
   <div class="blog-header">
     <h2 class="title">Coffee & Craft</h2>
     <p class="subtitle">An editorial on flavour, ritual, and café culture ☕</p>
 
-    <button
-      class="blog-btn"
-      *ngIf="!limit"
-      (click)="openAddBlogModal()"
-    >
-      + Add Blog
-    </button>
+    <button class="blog-btn" *ngIf="!limit" (click)="openAddBlogModal()">+ Add Blog</button>
   </div>
 
   <div class="blog-grid">
-
     <div class="blog-card" *ngFor="let blog of blogs">
-
       <div class="blog-image">
         <img [src]="'/assets/img/' + blog.image" />
       </div>
 
       <div class="blog-content">
-
         <span class="date">
           {{ blog.created_at | date: 'mediumDate' }}
         </span>
@@ -34,9 +24,7 @@
           {{ blog.content }}
         </p>
 
-        <button class="read-more" (click)="openReadBlog(blog)">
-          Read More
-        </button>
+        <button class="read-more" (click)="openReadBlog(blog)">Read More</button>
 
         <div class="author">
           By <strong>{{ blog.author }}</strong>
@@ -45,24 +33,18 @@
         <!-- ❤️ LIKE SECTION -->
         <div class="blog-actions">
           <button class="like-btn" (click)="toggleLike(blog)">
-            <span class="heart" [class.liked]="blog.liked">
-              ♥
-            </span>
+            <span class="heart" [class.liked]="blog.liked"> ♥ </span>
             <span class="like-count">
               {{ blog.likes || 0 }}
             </span>
           </button>
         </div>
-
       </div>
     </div>
-
   </div>
 
   <div class="view-all-wrapper" *ngIf="limit">
-    <button class="view-all-btn" (click)="goToAllBlogs()">
-      View All Blogs
-    </button>
+    <button class="view-all-btn" (click)="goToAllBlogs()">View All Blogs</button>
   </div>
 </section>
 
@@ -81,24 +63,15 @@
       </div>
 
       <div class="add-blog-right">
-        <textarea
-          maxlength="3000"
-          [(ngModel)]="content"
-        ></textarea>
+        <textarea maxlength="3000" [(ngModel)]="content"></textarea>
 
-        <div class="char-limit">
-          {{ content.length }} / 3000
-        </div>
+        <div class="char-limit">{{ content.length }} / 3000</div>
       </div>
     </div>
 
     <div class="modal-footer">
-      <button class="close-btn" (click)="closeAddBlogModal()">
-        Cancel
-      </button>
-      <button class="blog-btn" (click)="submitBlog()">
-        Save Blog
-      </button>
+      <button class="close-btn" (click)="closeAddBlogModal()">Cancel</button>
+      <button class="blog-btn" (click)="submitBlog()">Save Blog</button>
     </div>
   </div>
 </div>
@@ -108,10 +81,7 @@
   <div class="read-blog-modal">
     <h3>{{ selectedBlog.title }}</h3>
 
-    <img
-      class="modal-image"
-      [src]="'/assets/img/' + selectedBlog.image"
-    />
+    <img class="modal-image" [src]="'/assets/img/' + selectedBlog.image" />
 
     <p class="modal-content">
       {{ selectedBlog.content }}

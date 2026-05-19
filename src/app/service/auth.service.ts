@@ -5,16 +5,13 @@ import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-
-  
-   private API_URL = `${environment.API_BASE_URL}/auth`;
+  private API_URL = `${environment.API_BASE_URL}/auth`;
 
   constructor(private http: HttpClient) {}
 
   // REGISTER
   register(data: any): Observable<any> {
-
-    alert(data)
+    alert(data);
     return this.http.post(`${this.API_URL}/register`, data);
   }
 
@@ -22,7 +19,7 @@ export class AuthService {
   loginWithEmail(data: any): Observable<any> {
     return this.http.post(`${this.API_URL}/login`, data);
   }
-   verifyOtp(data: any): Observable<any> {
+  verifyOtp(data: any): Observable<any> {
     return this.http.post(`${this.API_URL}/verify-otp`, data);
   }
 

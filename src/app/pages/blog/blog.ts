@@ -1,10 +1,4 @@
-import {
-  Component,
-  Input,
-  OnInit,
-  AfterViewInit,
-  ChangeDetectorRef
-} from '@angular/core';
+import { Component, Input, OnInit, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +13,6 @@ import { BlogService } from '../../service/blog.service';
   styleUrls: ['./blog.css'],
 })
 export class BlogComponent implements OnInit, AfterViewInit {
-
   @Input() limit: number | null = null;
 
   blogs: any[] = [];
@@ -36,7 +29,7 @@ export class BlogComponent implements OnInit, AfterViewInit {
   constructor(
     private blogService: BlogService,
     private router: Router,
-    private cdr: ChangeDetectorRef   // ✅ Added
+    private cdr: ChangeDetectorRef, // ✅ Added
   ) {}
 
   ngOnInit(): void {
@@ -49,16 +42,16 @@ export class BlogComponent implements OnInit, AfterViewInit {
 
   /* ================= LOAD ================= */
   loadBlogs(): void {
-    this.blogService.getBlogs().subscribe(res => {
+    this.blogService.getBlogs().subscribe((res) => {
       const data = this.limit ? res.slice(0, this.limit) : res;
 
       this.blogs = data.map((b: any) => ({
         ...b,
         likes: b.likes || 0,
-        liked: false
+        liked: false,
       }));
 
-      this.cdr.detectChanges();   // ✅ Force UI update
+      this.cdr.detectChanges(); // ✅ Force UI update
 
       setTimeout(() => this.initScrollAnimation(), 100);
     });
@@ -69,17 +62,17 @@ export class BlogComponent implements OnInit, AfterViewInit {
     const cards = document.querySelectorAll('.blog-card');
 
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('animate');
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.25 },
     );
 
-    cards.forEach(card => observer.observe(card));
+    cards.forEach((card) => observer.observe(card));
   }
 
   /* ================= NAV ================= */
@@ -90,7 +83,7 @@ export class BlogComponent implements OnInit, AfterViewInit {
   /* ================= MODALS ================= */
   openReadBlog(blog: any) {
     this.selectedBlog = blog;
-    this.cdr.detectChanges();   // ✅ ensure modal updates
+    this.cdr.detectChanges(); // ✅ ensure modal updates
   }
 
   closeReadBlog() {
@@ -124,7 +117,7 @@ export class BlogComponent implements OnInit, AfterViewInit {
     this.blogService.addBlog(fd).subscribe(() => {
       this.closeAddBlogModal();
       this.loadBlogs();
-      this.cdr.detectChanges();   // ✅ refresh UI after add
+      this.cdr.detectChanges(); // ✅ refresh UI after add
     });
   }
 
@@ -144,6 +137,6 @@ export class BlogComponent implements OnInit, AfterViewInit {
       blog.likes = blog.likes - 1;
     }
 
-    this.cdr.detectChanges();   // ✅ instant UI update
+    this.cdr.detectChanges(); // ✅ instant UI update
   }
 }

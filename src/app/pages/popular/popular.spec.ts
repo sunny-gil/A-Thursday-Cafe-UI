@@ -8,9 +8,8 @@ describe('Popular', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Popular]
-    })
-    .compileComponents();
+      imports: [Popular],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Popular);
     component = fixture.componentInstance;

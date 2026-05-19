@@ -1,41 +1,34 @@
 <div class="page">
-
   <!-- GREETING -->
   <div class="greeting-card">
     <div>
-      <h2>{{ greeting }}, {{ userName }} 
-
-      </h2>
+      <h2>{{ greeting }}, {{ userName }}</h2>
       <!-- <p>Welcome back to your premium coffee journey.</p> -->
     </div>
 
-    <div class="greet-badge">
-      {{ currentLevel | titlecase }} Member
-    </div>
+    <div class="greet-badge">{{ currentLevel | titlecase }} Member</div>
   </div>
 
   <!-- LEVEL CARD -->
   <div class="level-card">
-
     <div class="level" [class.active]="currentLevel === 'silver'">
-      <img class="beens_img" src="assets/img/red-been.png">
+      <img class="beens_img" src="assets/img/red-been.png" />
       <span>Silver</span>
     </div>
 
     <div class="line" [class.active-line]="currentLevel !== 'silver'"></div>
 
     <div class="level" [class.active]="currentLevel === 'gold'">
-      <img class="beens_img"src="assets/img/golden-been.png">
+      <img class="beens_img" src="assets/img/golden-been.png" />
       <span>Gold</span>
     </div>
 
     <div class="line" [class.active-line]="currentLevel === 'platinum'"></div>
 
     <div class="level" [class.active]="currentLevel === 'platinum'">
-      <img class="beens_img" src="assets/img/platinum-been.png">
+      <img class="beens_img" src="assets/img/platinum-been.png" />
       <span>Platinum</span>
     </div>
-
   </div>
 
   <!-- BEANS SUMMARY -->
@@ -58,21 +51,19 @@
 
   <!-- ORDER HISTORY -->
   <div class="orders">
-
     <div class="orders-header">
       <h3>Order History</h3>
 
       <div class="filters">
-        <button (click)="setFilter('day')" [class.active]="filter==='day'">Day</button>
-        <button (click)="setFilter('week')" [class.active]="filter==='week'">Week</button>
-        <button (click)="setFilter('month')" [class.active]="filter==='month'">Month</button>
+        <button (click)="setFilter('day')" [class.active]="filter === 'day'">Day</button>
+        <button (click)="setFilter('week')" [class.active]="filter === 'week'">Week</button>
+        <button (click)="setFilter('month')" [class.active]="filter === 'month'">Month</button>
       </div>
     </div>
 
     <ng-container *ngIf="orders.length > 0; else noOrders">
-
       <div class="order" *ngFor="let o of orders">
-        <img [src]="o.image">
+        <img [src]="o.image" />
 
         <div class="info">
           <h4>{{ o.name }}</h4>
@@ -80,13 +71,10 @@
 
           <div class="beans">
             <span class="plus">+{{ o.plus }} Beans</span>
-            <span class="minus" *ngIf="o.minus > 0">
-              -{{ o.minus }} Beans
-            </span>
+            <span class="minus" *ngIf="o.minus > 0"> -{{ o.minus }} Beans </span>
           </div>
         </div>
       </div>
-
     </ng-container>
 
     <ng-template #noOrders>
@@ -97,7 +85,5 @@
         <button (click)="goToMenu()">Explore Products</button>
       </div>
     </ng-template>
-
   </div>
-
 </div>

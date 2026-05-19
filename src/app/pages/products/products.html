@@ -1,55 +1,37 @@
 <section class="products">
-
   <h2 class="products__title">Our Menu</h2>
 
   <!-- PREMIUM FILTER TOGGLE -->
   <div class="filter-wrapper">
     <div class="filter-toggle">
+      <button [class.active]="selectedType === null" (click)="changeType(null)">All</button>
 
-      <button 
-        [class.active]="selectedType === null"
-        (click)="changeType(null)">
-        All
-      </button>
+      <button [class.active]="selectedType === 'veg'" (click)="changeType('veg')">🌱 Veg</button>
 
-      <button 
-        [class.active]="selectedType === 'veg'"
-        (click)="changeType('veg')">
-        🌱 Veg
-      </button>
-
-      <button 
-        [class.active]="selectedType === 'nonveg'"
-        (click)="changeType('nonveg')">
+      <button [class.active]="selectedType === 'nonveg'" (click)="changeType('nonveg')">
         🍗 Non-Veg
       </button>
-
     </div>
   </div>
 
   <div class="products__container">
-
     <!-- HOME VERSION -->
     <ng-container *ngIf="!showCategory">
-
       <div class="home-top-bar">
-        <button class="view-all-btn" routerLink="/products">
-          Explore Full Menu →
-        </button>
+        <button class="view-all-btn" routerLink="/products">Explore Full Menu →</button>
       </div>
 
-      <div class="products-slider open"
-           #homeSlider
-           (mousedown)="startDrag($event, homeSlider)"
-           (mouseleave)="stopDrag(homeSlider)"
-           (mouseup)="stopDrag(homeSlider)"
-           (mousemove)="onDrag($event, homeSlider)">
-
-        <article class="product-card"
-                 *ngFor="let product of flatProducts">
-
+      <div
+        class="products-slider open"
+        #homeSlider
+        (mousedown)="startDrag($event, homeSlider)"
+        (mouseleave)="stopDrag(homeSlider)"
+        (mouseup)="stopDrag(homeSlider)"
+        (mousemove)="onDrag($event, homeSlider)"
+      >
+        <article class="product-card" *ngFor="let product of flatProducts">
           <div class="product-image">
-            <img [src]="product.image" alt="{{ product.name }}">
+            <img [src]="product.image" alt="{{ product.name }}" />
           </div>
 
           <div class="product-content">
@@ -57,38 +39,32 @@
             <p class="desc">{{ product.description }}</p>
             <div class="price">₹ {{ product.price }}</div>
           </div>
-
         </article>
       </div>
-
     </ng-container>
 
     <!-- CATEGORY VERSION -->
     <ng-container *ngIf="showCategory">
-
       <div *ngFor="let category of categories">
-
-        <div class="category-header"
-             (click)="toggleCategory(category.category_id)">
+        <div class="category-header" (click)="toggleCategory(category.category_id)">
           {{ category.category_name }}
           <span>
             {{ activeCategory === category.category_id ? '−' : '+' }}
           </span>
         </div>
 
-        <div class="products-slider"
-             #catSlider
-             [class.open]="activeCategory === category.category_id"
-             (mousedown)="startDrag($event, catSlider)"
-             (mouseleave)="stopDrag(catSlider)"
-             (mouseup)="stopDrag(catSlider)"
-             (mousemove)="onDrag($event, catSlider)">
-
-          <article class="product-card"
-                   *ngFor="let product of category.products">
-
+        <div
+          class="products-slider"
+          #catSlider
+          [class.open]="activeCategory === category.category_id"
+          (mousedown)="startDrag($event, catSlider)"
+          (mouseleave)="stopDrag(catSlider)"
+          (mouseup)="stopDrag(catSlider)"
+          (mousemove)="onDrag($event, catSlider)"
+        >
+          <article class="product-card" *ngFor="let product of category.products">
             <div class="product-image">
-              <img [src]="product.image" alt="{{ product.name }}">
+              <img [src]="product.image" alt="{{ product.name }}" />
             </div>
 
             <div class="product-content">
@@ -96,14 +72,9 @@
               <p class="desc">{{ product.description }}</p>
               <div class="price">₹ {{ product.price }}</div>
             </div>
-
           </article>
-
         </div>
-
       </div>
-
     </ng-container>
-
   </div>
 </section>

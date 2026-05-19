@@ -2,7 +2,7 @@
 
 .source {
   padding: 2rem 1rem;
-  background-color: #9D3F0C;
+  background-color: #9d3f0c;
   margin-top: 4%;
   overflow: hidden;
 }
@@ -63,9 +63,11 @@
 
 /* ACTIVE CARD – focus */
 .card.active {
-  box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
   transform: scale(1.03);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 /* ================= IMAGE ================= */
@@ -82,9 +84,15 @@
 }
 
 @keyframes coffeeFloatSlow {
-  0%   { transform: translateY(0); }
-  50%  { transform: translateY(-6px); }
-  100% { transform: translateY(0); }
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
 /* ================= TEXT ================= */
@@ -155,7 +163,9 @@
   width: 100%;
   cursor: pointer;
 
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .confirm-btn:hover {

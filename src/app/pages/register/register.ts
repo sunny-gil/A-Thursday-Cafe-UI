@@ -1,6 +1,5 @@
-import { Component,ChangeDetectorRef  } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 
 import {
   ReactiveFormsModule,
@@ -9,13 +8,11 @@ import {
   Validators,
   AbstractControl,
   ValidationErrors,
-  FormGroup
+  FormGroup,
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
-
-
 
 function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -34,7 +31,6 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
   styleUrls: ['./register.css'],
 })
 export class RegisterComponent {
-
   registerForm!: FormGroup;
 
   showPassword = false;
@@ -51,7 +47,7 @@ export class RegisterComponent {
     private fb: FormBuilder,
     private http: HttpClient,
     private router: Router,
-    private cd: ChangeDetectorRef 
+    private cd: ChangeDetectorRef,
   ) {
     this.registerForm = this.fb.group(
       {
@@ -61,7 +57,7 @@ export class RegisterComponent {
         password: ['', [Validators.required, Validators.minLength(6)]],
         confirmPassword: ['', Validators.required],
       },
-      { validators: passwordMatchValidator }
+      { validators: passwordMatchValidator },
     );
   }
 
@@ -74,14 +70,13 @@ export class RegisterComponent {
   }
 
   register(): void {
-
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;
     }
 
-      this.isSubmitting = true; // 🔥 START LOADER
-   const payload = this.registerForm.value;
+    this.isSubmitting = true; // 🔥 START LOADER
+    const payload = this.registerForm.value;
     this.registeredEmail = payload.email;
 
     const API_URL = `${environment.API_BASE_URL}/auth/register`;
@@ -93,27 +88,28 @@ export class RegisterComponent {
       },
       error: (err) => {
         alert(err?.error?.message || 'Registration failed');
-      }
+      },
     });
   }
 
   verifyOtp(): void {
-
     const API_URL = `${environment.API_BASE_URL}/auth/verify-otp`;
 
-    this.http.post(API_URL, {
-      email: this.registeredEmail,
-      otp: this.otpValue
-    }).subscribe({
-      next: () => {
-        this.showOtpModal = false;
-        this.showSuccessModal = true;
-        this.cd.detectChanges();  
-      },
-      error: (err) => {
-        alert(err?.error?.message || 'Invalid OTP');
-      }
-    });
+    this.http
+      .post(API_URL, {
+        email: this.registeredEmail,
+        otp: this.otpValue,
+      })
+      .subscribe({
+        next: () => {
+          this.showOtpModal = false;
+          this.showSuccessModal = true;
+          this.cd.detectChanges();
+        },
+        error: (err) => {
+          alert(err?.error?.message || 'Invalid OTP');
+        },
+      });
   }
 
   goLogin(): void {

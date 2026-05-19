@@ -18,13 +18,12 @@ import { FooterComponent } from './shared/footer/footer';
     MatInputModule,
     MatButtonModule,
     HeaderComponent,
-    FooterComponent
+    FooterComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-
   protected readonly title = signal('a-thursday-frontend');
 
   // 🔥 HEADER + SCROLL-UP animation (Angular-safe)

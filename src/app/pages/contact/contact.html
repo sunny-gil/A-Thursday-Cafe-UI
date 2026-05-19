@@ -1,18 +1,16 @@
 <section class="ccd-contact">
   <div class="ccd-contact-wrapper">
-
     <h2 class="ccd-title">Contact Us</h2>
 
-    <form class="ccd-form"
-          [formGroup]="contactForm"
-          (ngSubmit)="submitForm()">
-
+    <form class="ccd-form" [formGroup]="contactForm" (ngSubmit)="submitForm()">
       <div class="form-row">
         <div class="form-group">
           <label>Name *</label>
           <input type="text" formControlName="name" />
-          <small class="error"
-            *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.invalid">
+          <small
+            class="error"
+            *ngIf="contactForm.get('name')?.touched && contactForm.get('name')?.invalid"
+          >
             Name is required
           </small>
         </div>
@@ -25,8 +23,10 @@
             <option>Complaint</option>
             <option>Feedback</option>
           </select>
-          <small class="error"
-            *ngIf="contactForm.get('circle')?.touched && contactForm.get('circle')?.invalid">
+          <small
+            class="error"
+            *ngIf="contactForm.get('circle')?.touched && contactForm.get('circle')?.invalid"
+          >
             Please select subject
           </small>
         </div>
@@ -36,8 +36,10 @@
         <div class="form-group">
           <label>Email *</label>
           <input type="email" formControlName="email" />
-          <small class="error"
-            *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid">
+          <small
+            class="error"
+            *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid"
+          >
             Enter valid email
           </small>
         </div>
@@ -52,8 +54,10 @@
         <div class="form-group">
           <label>Mobile *</label>
           <input type="tel" formControlName="mobile" maxlength="10" />
-          <small class="error"
-            *ngIf="contactForm.get('mobile')?.touched && contactForm.get('mobile')?.invalid">
+          <small
+            class="error"
+            *ngIf="contactForm.get('mobile')?.touched && contactForm.get('mobile')?.invalid"
+          >
             Enter 10 digit mobile number
           </small>
         </div>
@@ -67,24 +71,21 @@
       <div class="form-group full">
         <label>Message *</label>
         <textarea rows="5" formControlName="message"></textarea>
-        <small class="error"
-          *ngIf="contactForm.get('message')?.touched && contactForm.get('message')?.invalid">
+        <small
+          class="error"
+          *ngIf="contactForm.get('message')?.touched && contactForm.get('message')?.invalid"
+        >
           Message is required
         </small>
       </div>
-<button type="submit"
-        class="submit-btn"
-        [disabled]="contactForm.invalid || isSubmitting">
+      <button type="submit" class="submit-btn" [disabled]="contactForm.invalid || isSubmitting">
+        <span *ngIf="!isSubmitting">Submit</span>
 
-  <span *ngIf="!isSubmitting">Submit</span>
-
-  <span *ngIf="isSubmitting" class="loading-content">
-    <span class="spinner"></span>
-    Submitting...
-  </span>
-
-</button>
-
+        <span *ngIf="isSubmitting" class="loading-content">
+          <span class="spinner"></span>
+          Submitting...
+        </span>
+      </button>
     </form>
   </div>
 </section>

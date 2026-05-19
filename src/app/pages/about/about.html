@@ -1,5 +1,4 @@
 <section class="about section">
-
   <!-- ☕ LOADER -->
   <div class="about__loader" *ngIf="isLoading">
     <div class="spinner"></div>
@@ -11,37 +10,26 @@
   </p>
 
   <!-- ☕ CONTENT -->
-  <div
-    class="about__container container grid"
-    *ngIf="!isLoading && aboutData"
-  >
-
+  <div class="about__container container grid" *ngIf="!isLoading && aboutData">
     <!-- TEXT -->
     <div class="about__data cafe-text">
       <h2 class="section__title cafe-line">
-        LEARN MORE <br /> ABOUT US
+        LEARN MORE <br />
+        ABOUT US
       </h2>
 
       <p class="about__description cafe-line delay-1">
         {{ aboutData.description }}
       </p>
 
-      <a routerLink="/products" class="button cafe-line delay-2">
-        The Best Coffees
-      </a>
+      <a routerLink="/products" class="button cafe-line delay-2"> The Best Coffees </a>
     </div>
 
     <!-- IMAGE -->
     <div class="about__images cafe-image">
       <div class="about__shape"></div>
 
-      <img
-        [src]="aboutData.image"
-        class="about__coffee"
-        alt="About Coffee",
-        loading="lazy"
-      />
+      <img [src]="aboutData.image" class="about__coffee" alt="About Coffee" , loading="lazy" />
     </div>
-
   </div>
 </section>

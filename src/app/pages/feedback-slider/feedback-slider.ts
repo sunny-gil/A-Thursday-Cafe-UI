@@ -13,10 +13,9 @@ import { FeedbackService } from '../../service/feedback.service';
   styleUrls: ['./feedback-slider.css'],
 })
 export class FeedbackComponent implements OnInit {
-
   // ===== UI STATES =====
   showModal = false;
-  showLoginModal = false;   // ✅ FIX 1 (MISSING STATE)
+  showLoginModal = false; // ✅ FIX 1 (MISSING STATE)
   rating = 0;
   message = '';
   wordCount = 0;
@@ -72,16 +71,10 @@ export class FeedbackComponent implements OnInit {
   // WORD COUNT (MAX 100)
   // =============================
   countWords() {
-    this.wordCount = this.message.trim()
-      ? this.message.trim().split(/\s+/).length
-      : 0;
+    this.wordCount = this.message.trim() ? this.message.trim().split(/\s+/).length : 0;
 
     if (this.wordCount > 100) {
-      this.message = this.message
-        .trim()
-        .split(/\s+/)
-        .slice(0, 100)
-        .join(' ');
+      this.message = this.message.trim().split(/\s+/).slice(0, 100).join(' ');
       this.wordCount = 100;
     }
   }

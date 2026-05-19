@@ -8,16 +8,15 @@ import { ContactUsService } from '../../service/contact_us.service';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './contact.html',
-  styleUrls: ['./contact.css']
+  styleUrls: ['./contact.css'],
 })
 export class contactComponent {
-
   contactForm!: FormGroup;
   isSubmitting = false;
 
   constructor(
     private fb: FormBuilder,
-    private ContactUsService: ContactUsService
+    private ContactUsService: ContactUsService,
   ) {
     /* 👇 FORM INSIDE CONSTRUCTOR */
     this.contactForm = this.fb.group({
@@ -27,12 +26,11 @@ export class contactComponent {
       city: ['', Validators.required],
       mobile: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
       state: [''],
-      message: ['', Validators.required]
+      message: ['', Validators.required],
     });
   }
 
   submitForm() {
-
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       return;
@@ -40,17 +38,16 @@ export class contactComponent {
 
     this.isSubmitting = true;
 
-    this.ContactUsService.submitContact(this.contactForm.value)
-      .subscribe({
-        next: () => {
-          alert("✅ Message sent successfully");
-          this.contactForm.reset();
-          this.isSubmitting = false;
-        },
-        error: () => {
-          alert("❌ Failed to send message");
-          this.isSubmitting = false;
-        }
-      });
+    this.ContactUsService.submitContact(this.contactForm.value).subscribe({
+      next: () => {
+        alert('✅ Message sent successfully');
+        this.contactForm.reset();
+        this.isSubmitting = false;
+      },
+      error: () => {
+        alert('❌ Failed to send message');
+        this.isSubmitting = false;
+      },
+    });
   }
 }

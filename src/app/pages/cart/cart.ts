@@ -136,61 +136,54 @@ export class CartComponent implements OnInit {
     });
   }
 
-
   openPaymentModal() {
-
-  const userData = localStorage.getItem('user');
-  if (userData) {
-    this.customer = JSON.parse(userData);
-  }
-  this.showPaymentModal = true;
-  document.body.style.overflow = 'hidden';
-}
-closeModal() {
-  this.showPaymentModal = false;
-    document.body.style.overflow = 'auto';
-}
-
-openRazorpay() {
-
-  const amount = Number(this.getTotal());
-
-  this.cartService.createPaymentOrder({ amount }).subscribe({
-    next: (res) => {
-
-      const options = {
-        key: res.key,
-        amount: res.amount,
-        currency: res.currency,
-        name: "Thursday Coffee",
-        description: "Coffee Cart Payment",
-        order_id: res.orderId,
-
-        handler: (response: any) => {
-          this.verifyPayment(response);
-        },
-
-        prefill: {
-          name: this.customer?.name,
-          email: this.customer?.email,
-          contact: this.customer?.phone
-        },
-
-        method: {
-          upi: true
-        },
-
-        theme: {
-          color: "#8b4513"
-        }
-      };
-
-      const rzp = new Razorpay(options);
-      rzp.open();
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      this.customer = JSON.parse(userData);
     }
-  });
+    this.showPaymentModal = true;
+    document.body.style.overflow = 'hidden';
+  }
+  closeModal() {
+    this.showPaymentModal = false;
+    document.body.style.overflow = 'auto';
+  }
 
-}
+  openRazorpay() {
+    const amount = Number(this.getTotal());
 
+    this.cartService.createPaymentOrder({ amount }).subscribe({
+      next: (res) => {
+        const options = {
+          key: res.key,
+          amount: res.amount,
+          currency: res.currency,
+          name: 'Thursday Coffee',
+          description: 'Coffee Cart Payment',
+          order_id: res.orderId,
 
+          handler: (response: any) => {
+            this.verifyPayment(response);
+          },
+
+          prefill: {
+            name: this.customer?.name,
+            email: this.customer?.email,
+            contact: this.customer?.phone,
+          },
+
+          method: {
+            upi: true,
+          },
+
+          theme: {
+            color: '#8b4513',
+          },
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+      },
+    });
+  }
 }
