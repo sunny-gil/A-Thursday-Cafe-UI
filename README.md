@@ -2,6 +2,9 @@
 
 This project is the frontend for **A Thursday Cafe**, built using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
 
+**👨‍💻 Developed by:** Sunny  
+**🔗 Repository Link:** [https://github.com/sunny-gil/A-Thursday-Cafe-UI.git](https://github.com/sunny-gil/A-Thursday-Cafe-UI.git)
+
 ## 🌟 Important Features
 
 - Modern User Interface for a Cafe.
